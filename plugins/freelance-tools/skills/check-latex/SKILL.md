@@ -1,13 +1,13 @@
 ---
 name: check-latex
 description: >-
-  Checks any paper's LaTeX source (Overleaf .zip, folder or main.tex) for IEEE format and LaTeX problems, for any topic and any paper type (conference, journal, review, experimental): IEEEtran template and layout, title/abstract/keywords, references (IEEE style, citation to list match, numbering, completeness), figures and tables (captions, labels, refs), acronyms, tone, duplicate labels, missing images, unbalanced environments. No course or topic rules and no fixed length or section structure unless the user supplies limits. Use when the user asks to check, verify or pre-check a LaTeX / IEEE paper ("check my LaTeX", "راجع البيبر", "فحص الفورمات", "/check-latex"). Can also revise a copy of the paper on request. Not a content check.
-version: '0.2.0'
+  Checks a review / survey paper's LaTeX source (Overleaf .zip, folder or main.tex) for IEEE format, LaTeX problems and review-paper content, for any topic: IEEEtran template and layout, title/abstract/keywords, references (IEEE style, citation to list match, completeness, peer-reviewed and recent share), figures and tables, acronyms, tone, and the review method (research questions, scope, inclusion/exclusion, PRISMA-style flow, taxonomy, comparison table, quality appraisal, gaps, limitations). Works for narrative surveys and systematic reviews. No course or topic rules and no fixed length or section list unless the user supplies limits. Use when the user asks to check, verify or pre-check a review paper ("check my review paper", "راجع البيبر", "فحص الفورمات", "/check-latex"). Can also revise a copy of the paper on request. Not a topic-content check.
+version: '0.3.0'
 ---
 
-# check-latex · general IEEE / LaTeX check
+# check-latex · IEEE / LaTeX check for review papers
 
-Runs a stdlib Python engine over the paper's LaTeX, then Claude reads the .tex to confirm or dismiss every WARN/FAIL. The paper is checked for **IEEE format and LaTeX hygiene only**: no topic, no course rules, no required section list, no word or reference minimum. The user may add limits (`--min-words`, `--max-words`, `--min-refs`) or name the target venue's rules; then those apply.
+Runs a stdlib Python engine over the paper's LaTeX, then Claude reads the .tex to confirm or dismiss every WARN/FAIL. The paper is checked as a **review / survey paper**: IEEE format, LaTeX hygiene and the review-method content. No topic, no course rules, no required section list or order, no word or reference minimum. Review-method items are soft: for a paper that calls itself a *systematic review* (or mentions PRISMA) missing protocol items (inclusion/exclusion, selection flow, corpus size, quality appraisal) are WARN; for a narrative survey they are INFO. The user may add limits (`--min-words`, `--max-words`, `--min-refs`) or name the target venue's rules; then those apply.
 
 ## Ground rules
 1. **Check mode is the default: make no edits.** Report what is wrong and where, with a How-to-fix direction.
@@ -31,11 +31,12 @@ Runs a stdlib Python engine over the paper's LaTeX, then Claude reads the .tex t
 5. **Offer** a fix pass and a re-check.
 
 ## Always list as MANUAL
-Similarity check (only if the venue/instructor requires one) · sources really read, nothing fabricated · venue quality of cited sources, where it matters · target-venue rules (page limit, template version, PDF eXpress / embedded fonts, anonymisation).
+Comparison-table values true to the cited studies · the paper is a synthesis, not a list of summaries · similarity check (only if the venue/instructor requires one) · sources really read, nothing fabricated · venue quality of cited sources, where it matters · target-venue rules (page limit, template version, PDF eXpress / embedded fonts, anonymisation).
 
 ## Mention once, if relevant
 - Word count is approximate (prose only); IEEE venues usually limit **pages**, so compile and count pages.
 - An unmodified IEEE sample template is reported as F3 (leftover template text); expected until the author replaces it.
+- Review type is detected from the text (RV0); say if you think the detection is wrong.
 - First person ("we") is common in IEEE papers; W1 only reports it as INFO.
 
 ## Files

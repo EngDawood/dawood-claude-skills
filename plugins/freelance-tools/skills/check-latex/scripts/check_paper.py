@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-check_paper.py - deterministic LaTeX / IEEE-format pre-checks for any paper (any topic, any paper type).
+check_paper.py - deterministic LaTeX / IEEE-format pre-checks for a review / survey paper (any topic).
 
 Input : an Overleaf export (folder or .zip) or a single .tex file (IEEEtran, LaTeX).
 Output: a checklist of findings (PASS / WARN / FAIL / MANUAL / INFO) as Markdown or JSON.
@@ -18,6 +18,7 @@ from collections import OrderedDict
 S_TPL = "IEEE template (IEEEtran)"
 S_REF = "IEEE reference style"
 S_AUTH = "IEEE Author Center / general practice"
+S_REV = "review-paper practice (survey / systematic review)"
 
 # ------------------------------------------------------------------------- findings
 FINDINGS = []
@@ -176,10 +177,13 @@ def classify_section(title):
     if re.search(r"appendi", t): return "appendix"
     if re.search(r"introduct", t): return "intro"
     if re.search(r"conclu|concluding", t): return "conclusion"
+    if re.search(r"background|related|literature|state[- ]of[- ]the[- ]art|preliminar|prior", t): return "related"
+    if re.search(r"method|protocol|search strateg|review design|research design|selection", t): return "method"
+    if re.search(r"result|discussion|findings|limitation|implication", t): return "results"
     return "other"
 
 def main():
-    ap = argparse.ArgumentParser(description="General LaTeX / IEEE-format pre-checker (any topic, any paper type)")
+    ap = argparse.ArgumentParser(description="LaTeX / IEEE-format pre-checker for review and survey papers (any topic)")
     ap.add_argument("path", help="Overleaf folder, .zip export, or a .tex file")
     ap.add_argument("--main", help="main .tex file (relative to root) if auto-detect picks the wrong one")
     ap.add_argument("--stage", choices=["draft", "final"], default="final",
@@ -226,8 +230,8 @@ def main():
         add("F1", "Format", "WARN", "Official IEEE template (IEEEtran)", "documentclass = %s (older / non-standard IEEE class)" % cls, S_TPL,
             "Use \\documentclass[conference]{IEEEtran} (or [journal]) unless the venue ships its own class")
     else:
-        add("F1", "Format", soft("FAIL"), "Official IEEE template (IEEEtran)", "documentclass = %s" % cls, S_TPL,
-            "Start from the IEEE template for the venue (conference or journal); do not invent a layout. Fine only if the venue prescribes another class")
+        add("F1", "Format", "WARN", "Official IEEE template (IEEEtran)", "documentclass = %s (not IEEEtran)" % cls, S_TPL,
+            "Use the IEEE template for the venue (conference or journal) if IEEE format is required; fine if the venue prescribes another class")
     hacks = [x for x in [r"\\usepackage(\[[^\]]*\])?\{geometry\}", r"\\geometry\{", r"\\usepackage\{fullpage\}",
                          r"\\usepackage\{setspace\}", r"\\linespread", r"\\baselinestretch", r"\\setlength\{\\(?:textwidth|textheight|columnsep|parindent)\}",
                          r"\\fontsize\{", r"\\usepackage(\[[^\]]*\])?\{(?:times|mathptmx|fontspec)\}"] if re.search(x, pre + body)]
@@ -256,12 +260,14 @@ def main():
     else:
         generic = title.lower().strip(" .:") in ("a survey", "a review", "title", "paper title", "untitled")
         add("T1", "Title", "WARN" if generic else "PASS", "A specific, informative title", "title = “%s”" % title, S_AUTH)
+        if not re.search(r"review|survey|systematic|literature|overview|state[- ]of[- ]the[- ]art", title, re.I):
+            add("T2", "Title", "INFO", "Title signals a review paper (optional but helpful)", "no review/survey word in title", S_AUTH)
     am = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", full, re.S)
     if am:
         aw = wcount(to_plain(am.group(1)))
         add("A1", "Abstract", "PASS" if 150 <= aw <= 250 else "WARN", "Abstract of about 150-250 words (typical IEEE range; check the venue)",
             "%d words" % aw, S_AUTH)
-        add("A2", "Abstract", "MANUAL", "Abstract is self-contained: problem, approach, main result", "read the abstract", S_AUTH)
+        add("A2", "Abstract", "MANUAL", "Abstract is self-contained: the problem, the review approach (sources, period, corpus size) and the main finding", "read the abstract", S_AUTH)
         if re.search(r"\\cite", am.group(1)):
             add("A3", "Abstract", "WARN", "No citations inside the abstract (IEEE convention)", "\\cite found in abstract", S_AUTH)
     else:
@@ -299,11 +305,12 @@ def main():
     else:
         add("L1", "Length", "INFO", "Length (no limit applied; pass --min-words / --max-words to apply one)", ev, S_AUTH,
             "IEEE venues usually limit pages, not words: compile and count pages, then check the call for papers")
-    for key, label in (("intro", "Introduction"), ("conclusion", "Conclusion")):
+    for key, label in (("intro", "Introduction"), ("related", "Background / Related Work"), ("method", "Review methodology"),
+                       ("results", "Discussion / Results"), ("conclusion", "Conclusion")):
         hit = [s for s in secs if s["key"] == key]
-        add("S-" + key, "Structure", "PASS" if hit else "WARN", "%s section is present (customary in IEEE papers)" % label,
+        add("S-" + key, "Structure", "PASS" if hit else "WARN", "%s section is present (names and order are free)" % label,
             "“%s” (line %s)" % (hit[0]["title"], hit[0]["line"]) if hit else "no section title matches", S_AUTH,
-            "" if hit else "If it exists under another name, fine; otherwise consider adding it")
+            "" if hit else "If it exists under another name, fine; otherwise consider adding it (a review needs this content somewhere)")
     has_bib = bool(re.search(r"\\bibliography\{|\\begin\{thebibliography|\\printbibliography", full))
     add("S-refs", "Structure", "PASS" if has_bib else soft("FAIL"), "References section present",
         "bibliography command found" if has_bib else "none", S_REF)
@@ -365,16 +372,19 @@ def main():
     for k in in_list:
         cl.setdefault(classify_ref(ref_db[k]), []).append(k)
     if n_refs:
-        add("R6", "References", "INFO", "Source mix (journal/conference vs standards, theses, preprints, web): judge against the venue's expectations",
+        pct = 100.0 * len(cl.get("peer", [])) / n_refs
+        add("R6", "References", "PASS" if pct > 50 else "WARN", "Most references are peer-reviewed (journal/conference); preprints, theses, web pages are labelled and the minority",
             "journal/conference-type %d/%d (%.0f%%); standards %d; theses %d; preprints %d; web/other %d" % (
-                len(cl.get("peer", [])), n_refs, 100.0 * len(cl.get("peer", [])) / n_refs, len(cl.get("standard", [])),
+                len(cl.get("peer", [])), n_refs, pct, len(cl.get("standard", [])),
                 len(cl.get("thesis", [])), len(cl.get("preprint", [])), len(cl.get("web", [])) + len(cl.get("other", []))), S_REF,
-            "Entry *type* is only a proxy for venue quality")
+            "Entry *type* is only a proxy for venue quality - verify venues manually")
         yrs = [int(ref_db[k].get("year", 0) or 0) for k in in_list if str(ref_db[k].get("year", "")).isdigit()]
         recent = [y for y in yrs if y >= a.year - 5]
-        add("R7", "References", "INFO", "Recency of the references (older work is fine for foundations)",
+        rp = 100.0 * len(recent) / max(len(yrs), 1)
+        add("R7", "References", "PASS" if rp > 50 else "WARN", "Most references are recent (last ~5 years; older only for foundational work)",
             "%d/%d dated >= %d (%.0f%%); oldest %s; entries without year: %d" % (
-                len(recent), len(yrs), a.year - 5, 100.0 * len(recent) / max(len(yrs), 1), min(yrs) if yrs else "-", n_refs - len(yrs)), S_REF)
+                len(recent), len(yrs), a.year - 5, rp, min(yrs) if yrs else "-", n_refs - len(yrs)), S_REF,
+            "" if rp > 50 else "Fine if the review deliberately covers an older period; state that in the methodology")
         bad = [k for k in in_list if any(d in " ".join(str(v) for v in ref_db[k].values()).lower() for d in WEB_BAD)]
         add("R8", "References", "WARN" if bad else "PASS", "No blogs / Wikipedia / forums / social media as sources",
             ("flagged: " + ", ".join(bad)) if bad else "none flagged", S_REF,
@@ -415,6 +425,23 @@ def main():
     short = [e["line"] for e in envs if e["has_img"] and wcount(e["caption"]) < 6]
     if short: add("FT4", "Figures/Tables", "WARN", "Figures are explained (caption is not a bare label)", "short captions at " + ", ".join(short), S_AUTH)
 
+    kw_groups = {
+        "approach": r"approach|method|technique|study|framework|model|work|reference",
+        "setting": r"dataset|corpus|data\b|benchmark|setting|platform|domain|sample|scenario",
+        "results": r"result|finding|outcome|performance|accuracy|effect|metric",
+        "limitations": r"limitation|gap|weakness|constraint|threat|caveat|challenge",
+    }
+    best, tinfo = (0, None), []
+    for e in [x for x in envs if x["kind"] == "table"]:
+        head = " ".join(e["raw"].split("\\\\")[:3]).lower() + " " + e["caption"].lower()
+        g = [n for n, rx in kw_groups.items() if re.search(rx, head)]
+        tinfo.append("%s (%d/4)" % (e["line"], len(g)))
+        if len(g) > best[0]: best = (len(g), e)
+    ntab = len([e for e in envs if e["kind"] == "table"])
+    add("FT5", "Review content", "WARN" if ntab == 0 else ("PASS" if best[0] >= 3 else "WARN"),
+        "At least one comparison table of the reviewed work (approach vs setting vs results vs limitations)",
+        "%d tables; %s" % (ntab, "; ".join(tinfo) or "no tables"), S_REV, "Header/caption should make the compared dimensions visible")
+
     # ---- 6. acronyms ------------------------------------------------------------
     prose = to_plain(drop_envs(body, [e for e in ENV_DROP if e not in ("abstract",)])) if body else ""
     prose = (abs_plain + " " + prose) if abs_plain else prose
@@ -434,7 +461,7 @@ def main():
         "Heuristic - verify each flagged acronym; well-known bodies (IEEE, ACM) and standard units are tolerated" if undefined else "")
 
     # ---- 7. writing style -------------------------------------------------------
-    fp = re.findall(r"\b(I|my|me|we|our|us)\b", prose)
+    fp = re.findall(r"\b(I|[Mm]y|[Mm]e|[Ww]e|[Oo]ur|[Uu]s)\b", prose)
     add("W1", "Writing", "INFO", "First-person wording (common in IEEE papers; just keep it consistent)",
         "%d first-person tokens%s" % (len(fp), (": " + ", ".join(sorted(set(fp)))) if fp else ""), S_AUTH)
     cont = re.findall(r"\b\w+n't\b|\b\w+'(?:re|ve|ll)\b", prose)
@@ -444,6 +471,55 @@ def main():
     st = "PASS" if (len(qlens) <= 5 and all(l <= 25 for l in qlens)) else "WARN"
     add("W3", "Writing", st, "Direct quotes are rare and short; everything else paraphrased and cited",
         "%d quoted passages, longest %d words" % (len(qlens), max(qlens) if qlens else 0), S_AUTH)
+
+    # ---- 7b. review-paper content ----------------------------------------------
+    low = prose.lower()
+    sec = lambda k: " ".join(x["plain"] for x in secs if x["key"] == k).lower()
+    def has(rx, text=low): return bool(re.search(rx, text, re.I))
+    systematic = has(r"systematic (literature )?(review|mapping)|\bslr\b|prisma")
+    sysst = "WARN" if systematic else "INFO"       # protocol items: expected for systematic reviews, optional for narrative surveys
+    sysnote = "" if systematic else " (matters for systematic reviews; a narrative survey may skip it)"
+    def det(fid, req, ok, ev, src, miss_status="WARN", hint=""):
+        add(fid, "Review method", "PASS" if ok else miss_status, req + (sysnote if miss_status == "INFO" else ""), ev if ok else "not detected", src, "" if ok else hint)
+
+    add("RV0", "Review method", "INFO", "Review type detected", "systematic review / PRISMA wording found" if systematic else "narrative / survey (no systematic-review wording)", S_REV)
+    det("M1", "A bounded review question or research questions (RQ)", has(r"research question|review question|\bRQ\s?\d"), "question wording found", S_REV, hint="State the questions in the Introduction and answer each later")
+    det("M2", "Scope stated (what is in / out of the review)", has(r"\bscope\b|in[- ]scope|out[- ]of[- ]scope|scoping"), "scope wording found", S_REV)
+    inc, exc = has(r"\binclusion\b|selection criteria"), has(r"\bexclusion\b|selection criteria")
+    det("M6", "Explicit inclusion and exclusion criteria", inc and exc, "inclusion=%s exclusion=%s" % (inc, exc), S_REV, sysst)
+    pr = has(r"prisma"); nums = len(set(re.findall(r"\b(?:identified|screened|eligible|included|excluded|retrieved|duplicates?)\b", low + " " + " ".join(e["caption"].lower() for e in envs))))
+    flowfig = any(re.search(r"prisma|flow|selection|screening", (e["caption"] + e["raw"]), re.I) for e in envs)
+    det("M7", "Selection flow (identified > screened > eligible > included) with counts, PRISMA-style", pr and flowfig and nums >= 3,
+        "PRISMA word=%s; flow float=%s; stage words=%d" % (pr, flowfig, nums), S_REV, sysst)
+    cs = re.search(r"(\d{1,3})\s+(?:primary\s+)?(?:studies|papers|articles|publications)\s+(?:were\s+)?(?:included|selected|retained|analy[sz]ed|reviewed)|corpus of (\d+)|final (?:set|corpus|sample) of (\d+)", prose, re.I)
+    det("M8", "Size of the reviewed corpus stated (number of included studies)", bool(cs), "found: %s" % (cs.group(0) if cs else "none"), S_REV, sysst)
+    det("M9", "The reviewed work is organised (taxonomy, categories or themes), not listed one by one", has(r"taxonom|categori[sz]|classif|thematic|themes?\b"), "organising wording found", S_REV)
+    det("M10", "Quality appraisal of included studies (criteria / rubric / risk of bias)", has(r"quality (assessment|appraisal|criteria)|critical appraisal|risk of bias|appraisal|rubric|quality score"), "appraisal wording found", S_REV, sysst)
+    gaps = len(re.findall(r"\bgaps?\b", low))
+    add("M11", "Review content", "PASS" if gaps >= 2 and has(r"open (problems|challenges|questions|issues)|research agenda|future (work|research|directions)") else "WARN",
+        "Explicit gap analysis and open problems / future directions", "'gap' x%d; open-problems/agenda wording: %s" % (gaps, has(r"open (problems|challenges|questions|issues)|research agenda|future (work|research|directions)")), S_REV)
+    det("M12", "Limitations and bias of the review itself discussed", has(r"limitation") and has(r"bias|threats? to validity|selection bias|publication bias|coverage"), "limitations + bias wording found", S_REV)
+    prior = has(r"(previous|prior|existing|earlier|recent|other) (surveys?|reviews?|slr|systematic)")
+    det("M14", "Existing surveys named and the contribution beyond them stated", prior, "prior-review wording found", S_REV)
+    intro = sec("intro")
+    for fid, req, rx in [("I1", "Introduction states the objective(s) / research questions", r"objective|research question|\bRQ|aim of|this (paper|review|survey) (aims|examines|investigates|reviews|presents)"),
+                         ("I2", "Introduction states the contribution(s)", r"contribution"),
+                         ("I3", "Introduction ends with a sentence on how the paper is organised", r"organi[sz]ed|remainder of|rest of (this|the) paper|section\s+(ii|2)|is structured")]:
+        det(fid, req, has(rx, intro), "found in Introduction", S_AUTH, hint="Not found in the Introduction section" if intro else "No Introduction section found")
+    concl = next((x for x in secs if x["key"] == "conclusion"), None)
+    if concl:
+        earlier = body[:body.find(concl["raw"][:60])] if concl["raw"][:60] in body else ""
+        before = {k.strip() for m in cite_re.finditer(earlier) for k in m.group(1).split(",")}
+        newc = sorted({k.strip() for m in cite_re.finditer(concl["raw"]) for k in m.group(1).split(",")} - before)
+        add("I4", "Conclusion", "WARN" if newc else "PASS", "Conclusion adds no new information (no first-time citations)",
+            ("first cited in Conclusion: " + ", ".join(newc)) if newc else "none", S_AUTH)
+    det("I5", "Conclusion has future work / next steps", has(r"future (work|research|direction)|next steps|should be done|open (problems|challenges)", sec("conclusion")), "future-work wording found", S_AUTH)
+    paras = [x for x in re.split(r"\n\s*\n", drop_envs(nobib, ENV_DROP)) if wcount(to_plain(x)) > 90]
+    uncited = [x for x in paras if not cite_re.search(x)]
+    if uncited:
+        add("W4", "Writing", "WARN", "A review is citation-dense: long paragraphs without any citation",
+            "%d paragraphs >90 words with no \\cite, e.g. at %s" % (len(uncited), ", ".join(line_of(boff + body.find(x[:40])) for x in uncited[:6])), S_AUTH,
+            "Check these paragraphs (your own analysis is fine, but say so)")
 
     # ---- 8. LaTeX hygiene (topic-independent) -----------------------------------
     labs = re.findall(r"\\label\{([^}]+)\}", full)
@@ -473,6 +549,8 @@ def main():
         ("X1", "Similarity / plagiarism check, if the venue or instructor requires one (the limit is theirs to set) - cannot be measured here", "venue policy"),
         ("X3", "Sources were actually read (no citing unread papers); no fabricated data or results", S_AUTH),
         ("X4", "Venue quality of cited sources (indexing, no predatory venues) where the target venue cares", S_REF),
+        ("X5", "Comparison-table cell values are true to the cited primary studies (spot-check 3-5 rows)", S_REV),
+        ("X6", "The paper is an original synthesis, not a list of summaries: grouped by theme, compared, critiqued", S_REV),
         ("X8", "Target-venue rules: page limit, current template version, PDF eXpress / embedded fonts, anonymisation - from the call for papers", "call for papers"),
     ]:
         add(fid, "Manual", "MANUAL", req, "verify by hand", src)
