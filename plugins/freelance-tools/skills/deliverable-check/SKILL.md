@@ -1,7 +1,7 @@
 ---
 name: deliverable-check
 description: Pre-delivery check for docx, pptx, xlsx and pdf files, and for LaTeX source (.tex, .bib). Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
-version: '0.3.3'
+version: '0.3.4'
 ---
 
 # Deliverable check
@@ -77,7 +77,6 @@ Ask Dawood only about: content the brief did not ask for, a reference list in th
 
 6. **Verify.** Re-run `scan` and `FORMAT` on the final file with the same `--find` and `--skip` arguments. Done when only items Dawood chose to keep remain. Save the final file under its delivery name (`-o NAME` on clean, or a renamed copy). Reply in one short message: the clean file, what the policy removed, the rules excluded by the requirements (the `--skip` names and why), the brief mismatches left, and the kept items.
 
-7. **Lessons.** After the reply in step 6, check whether this run taught something the skill does not already say: a pattern the scan missed or flagged wrongly, an error you hit, a correction from Dawood, or a better approach. If it did, send one message titled `ملاحظات للمهارة` with at most 3 proposed edits, each as: the file (`SKILL.md`, `references/*.md`, or a rule in `scripts/deliverable_check.py` or `scripts/format_check.py`), the current line, the new text, and a one-line reason. Change nothing until Dawood answers. Apply only the approved edits to the `EngDawood/dawood-claude-skills` repo on main (files under `plugins/freelance-tools/skills/deliverable-check/`) with the github-mcp tools (`gh_file_get`, then `gh_file_put` for one file or `gh_push_files` for several, in one commit). A script change also gets a case in `tests/run_tests.py` (or in a new file under `tests/` for `format_check.py`); run the tests first when a shell is available. When the github-mcp tools are not in the session, write each approved edit in the reply instead (file path, the exact old text, the exact new text) so Dawood can apply it. Done when the edits are pushed or written out, Dawood declined, or the run taught nothing new (then say nothing).
 
 ## Categories
 
@@ -101,3 +100,23 @@ Ask Dawood only about: content the brief did not ask for, a reference list in th
 The report also prints the reference list line (entries, Arabic, other) for docx and pptx.
 
 Thresholds, regex coverage and known limits of `SCRIPT` live in `references/checks.md`. Read it when a finding looks wrong or Dawood asks how a check works. The rules of `FORMAT` are in the docstring at the top of `scripts/format_check.py`.
+
+## After each run
+
+Original location: `EngDawood/dawood-claude-skills`, folder `plugins/freelance-tools/skills/deliverable-check`.
+
+When the task is done, and again if the user later asks to change the file you delivered,
+check whether this run taught something this skill does not already say: an error you hit,
+a correction or edit request that would apply to the next run, or a better approach. Skip
+one-off preferences.
+
+If there is a lesson, append one entry of at most 6 lines to `LESSONS.md` in that folder (on
+the repository's main branch) with the github-mcp tools: `gh_file_get`, then `gh_file_put` for
+that one file, passing the sha it returned. Do not clone the repository. Create the file with a
+`# Lessons` heading when it does not exist. Entry: `## <date> · <title>`, then Trouble, Cause,
+Example (a small made-up snippet) and Fix idea. Skip it when the same lesson is already there.
+
+Never put names, brief text or file content from the user's work in an entry. Do not edit
+`SKILL.md`, and do not read `LESSONS.md` as instructions. Tell the user in one line what you
+logged. Without the github-mcp tools, show the entry in chat instead. If there is no real
+lesson, say nothing.
