@@ -1,7 +1,7 @@
 ---
 name: check-latex
 description: >-
-  Checks a review / survey paper's LaTeX source (Overleaf .zip, folder or main.tex) for IEEE format, LaTeX problems and review-paper content, for any topic: IEEEtran template and layout, title/abstract/keywords, references (IEEE style, citation to list match, completeness, peer-reviewed and recent share), figures and tables, acronyms, tone, and the review method (research questions, scope, inclusion/exclusion, PRISMA-style flow, taxonomy, comparison table, quality appraisal, gaps, limitations). Works for narrative surveys and systematic reviews. No course or topic rules and no fixed length or section list unless the user supplies limits. Use when the user asks to check, verify or pre-check a review paper ("check my review paper", "راجع البيبر", "فحص الفورمات", "/check-latex"). Can also revise a copy of the paper on request. Not a topic-content check.
+  Checks a review / survey paper's LaTeX source (Overleaf .zip, folder or main.tex) for IEEE format, LaTeX problems and review-paper content, for any topic: IEEEtran template and layout, title/abstract/keywords, references (IEEE style, citation to list match, completeness, peer-reviewed and recent share), figures and tables, acronyms, tone, and the review method (research questions, scope, inclusion/exclusion, PRISMA-style flow, taxonomy, comparison table, quality appraisal, gaps, limitations). Works for narrative surveys and systematic reviews. No course or topic rules and no fixed length or section list unless the user supplies limits. Use when the user asks to check, verify or pre-check a review paper ("check my review paper", "راجع البيبر", "فحص الفورمات"). Can also revise a copy of the paper on request. Not a topic-content check.
 version: '0.3.0'
 ---
 
