@@ -8,7 +8,7 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 
 | Plugin | Skills | What it does |
 |---|---|---|
-| freelance-tools | project-analyzer, deliverable-check, check-latex | Analyzes a new project brief before work starts, checks delivery files (docx, pptx, xlsx, pdf, and LaTeX source) before sending and writes a clean copy, and checks any paper's IEEE / LaTeX format with no topic (`/check-latex`). |
+| freelance-tools | project-analyzer, deliverable-check, check-latex | Analyzes a new project brief before work starts, checks delivery files (docx, pptx, xlsx, pdf, and LaTeX source) before sending and writes a clean copy, and checks a review or survey paper's IEEE / LaTeX format and review method, any topic (`/check-latex`). |
 | google-forms-script-generator | google-forms-script-generator | Turns survey questions into an Apps Script that builds the Google Form. |
 | user-docx | user-docx | Creates and edits Word files, including comments, tracked changes and Markdown to Word. |
 | arabic-docx-pptx | arabic-docx, english-docx, arabic-pptx | Arabic and English Word and Arabic right-to-left PowerPoint. Its skills are copied automatically from the source repo (see below). |

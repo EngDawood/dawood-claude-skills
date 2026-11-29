@@ -1,8 +1,8 @@
-# Report template (generic LaTeX check)
+# Report template (review-paper IEEE / LaTeX check)
 
 Write the report in the user's language (Arabic if they write Arabic; keep IDs, section names and requirement quotes in English).
 In check mode point to **where** and **what** to fix; edit only in fix mode, and never invent references, numbers or findings.
-No judgement table and no topic items: say the paper was **not checked against any topic**.
+No topic or course items: say the paper was **not checked against any topic**, and name any limits the user supplied (`--min-words`, `--max-words`, `--min-refs`, venue rules).
 
 ```
 # LaTeX / IEEE check — <paper title>   (stage: draft | final)
@@ -17,10 +17,13 @@ READY / NOT READY (format only) — <one line>.  Counts: FAIL n · WARN n · MAN
 1. [ID] … (say which ones the script flagged but you judged false positives, and why)
 
 ## Needs a human check (MANUAL)
-Similarity, sources actually read, venue quality …
+Similarity (if required), sources actually read, target-venue rules (page limit, template version, PDF eXpress) …
 
 ## What already meets the requirements
-Short list of the strongest passes (template, reference count, labels …).
+Short list of the strongest passes (template, citations match the list, labels …).
+
+## Review method
+One line per M-item: detected review type (systematic / narrative) and what is missing.
 
 ## Sections (word counts)
 | Section | Words | Line |
