@@ -12,7 +12,7 @@ Check mode gives **directions** (what, where, how to verify). Fix mode (see SKIL
 
 | ID | Fix direction | Effort |
 |---|---|---|
-| F1 | Start from the official IEEE conference template (`\documentclass[conference]{IEEEtran}`); move the content into it rather than restyling another class. | medium |
+| F1 | Start from the official IEEE conference template (`\documentclass[conference]{IEEEtran}`); move the content into it rather than restyling another class. A copy of the template is in `templates/ieee-conference/`. | medium |
 | F2 | Remove margin/spacing/font overrides (`geometry`, `\vspace` tricks, `\setlength`, font packages); fit length by editing content. | quick |
 | F3 | Replace every template placeholder (sample author block, sample abstract/keywords, "Lorem", TODO/FIXME) with the paper's own; search the source for each marker the report lists. | quick |
 | T1 / T2 | Title must be specific and informative (not "Digital Forensics"); it may signal a review ("A Systematic Review"). | quick |

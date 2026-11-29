@@ -43,4 +43,5 @@ Similarity below 20 % (Turnitin/SafeAssign) · sources really read, nothing fabr
 - `references/requirements.md` — every checked requirement with IDs and sources.
 - `references/revision-guidance.md` — how to tell the user what to change, and the order of work.
 - `references/report-template.md` — report layout (no judgement table).
+- `templates/ieee-conference/` — the official IEEE conference template (`IEEEtran.cls`, `conference_101719.tex`, sample figure, PDFs), unzipped. Copy it into the fixed paper when the user needs to move to the IEEE template (F1) or start fresh.
 - `references/guidelines.md` — the course Guidelines as Markdown (source for the "Guidelines §…" citations).
