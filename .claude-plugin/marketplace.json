@@ -39,6 +39,11 @@
       "name": "wokwi-arduino-project",
       "source": "./plugins/wokwi-arduino-project",
       "description": "Builds a Wokwi simulation, the Arduino sketch and the hardware wiring guide from one pin map."
+    },
+    {
+      "name": "self-learning-skills",
+      "source": "./plugins/self-learning-skills",
+      "description": "Turns the lessons of a chat into a new skill or an update to an existing one. Synced from the source repo."
     }
   ]
 }

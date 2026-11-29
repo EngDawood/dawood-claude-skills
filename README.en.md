@@ -8,12 +8,13 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 
 | Plugin | Skills | What it does |
 |---|---|---|
-| freelance-tools | project-analyzer, deliverable-check | Analyzes a new project brief before work starts, and checks delivery files (docx, pptx, xlsx, pdf) before sending, then writes a clean copy. |
+| freelance-tools | project-analyzer, deliverable-check, check-latex | Analyzes a new project brief before work starts, checks delivery files (docx, pptx, xlsx, pdf, and LaTeX source) before sending and writes a clean copy, and checks any paper's IEEE / LaTeX format with no topic (`/check-latex`). |
 | google-forms-script-generator | google-forms-script-generator | Turns survey questions into an Apps Script that builds the Google Form. |
 | user-docx | user-docx | Creates and edits Word files, including comments, tracked changes and Markdown to Word. |
 | arabic-docx-pptx | arabic-docx, english-docx, arabic-pptx | Arabic and English Word and Arabic right-to-left PowerPoint. Its skills are copied automatically from the source repo (see below). |
 | find-oss-alternative | find-oss-alternative | Finds open-source alternatives to a product, tool or feature before building from scratch, with a Use / Borrow / Avoid / Build New recommendation. Its skill is copied automatically from the source repo. |
 | steal-the-code | steal-the-code | Legacy name of find-oss-alternative (the source repo says it is no longer the maintained entry point). Its skill is copied automatically. |
+| self-learning-skills | session-to-skill | Turns the lessons of a chat into a new skill or an update to an existing one. Its skill is copied automatically from the source repo. |
 | wokwi-arduino-project | wokwi-arduino-project | Builds a Wokwi simulation, the Arduino sketch and the physical wiring guide from one pin map, so all three always match. |
 
 ## Install
@@ -26,6 +27,7 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 /plugin install arabic-docx-pptx@dawood-skills
 /plugin install find-oss-alternative@dawood-skills
 /plugin install steal-the-code@dawood-skills
+/plugin install self-learning-skills@dawood-skills
 /plugin install wokwi-arduino-project@dawood-skills
 ```
 
@@ -38,6 +40,10 @@ When something changed it commits to the default branch and takes the version fr
 ## find-oss-alternative sync
 
 `.github/workflows/sync-find-oss-alternative.yml` runs daily (and on demand from the Actions tab) and copies the skill from [lumpinif/find-oss-alternative](https://github.com/lumpinif/find-oss-alternative) into `skills/find-oss-alternative`, without the assets and docs folders (demo video and report page). Same mechanism as arabic-docx-pptx: commits to the default branch on change, bumps the patch version in `plugin.json`, and records the source version in `SOURCES.md`. Do not edit the skill here. Run locally with `.github/scripts/sync-find-oss-alternative.sh`.
+
+## self-learning-skills sync
+
+`.github/workflows/sync-self-learning-skills.yml` runs daily (and on demand from the Actions tab) and copies the skills from [claude-self-learning-skills](https://github.com/EngDawood/claude-self-learning-skills) (main branch) into `plugins/self-learning-skills/skills`, taking the version from the source's `plugin.json`. Do not edit the skill here. Run locally with `.github/scripts/sync-self-learning-skills.sh`.
 
 ## steal-the-code sync
 
@@ -59,6 +65,14 @@ python3 tests/run_tests.py
 ```
 
 The PDF case needs LibreOffice.
+
+## Testing check-latex
+
+```
+python3 tests/test_check_latex.py
+```
+
+Stdlib only. Direct use: `python3 plugins/freelance-tools/skills/check-latex/scripts/check_paper.py paper.zip`.
 
 ## License
 

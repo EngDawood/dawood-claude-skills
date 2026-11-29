@@ -1,0 +1,16 @@
+{
+  "name": "self-learning-skills",
+  "version": "0.4.0",
+  "description": "Lets Claude learn from its own sessions: turns the lessons of a chat into a new skill or an update to an existing one. Synced from EngDawood/claude-self-learning-skills by a GitHub Action.",
+  "author": {
+    "name": "EngDawood",
+    "url": "https://engdawood.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "continuous-learning",
+    "retrospective"
+  ],
+  "homepage": "https://engdawood.com"
+}
