@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the topic-free check-latex engine (stdlib only).
+"""Tests for the general IEEE check-latex engine (stdlib only).
 
 Run: python3 tests/test_check_latex.py
 """
@@ -41,8 +41,10 @@ def main():
     d, rc = run(bad)
     ids = {f["id"] for f in d["findings"] if f["status"] == "FAIL"}
     check(rc == 1, "bad paper exits 1")
-    for need in ("F1", "F3", "T1", "A1", "K1", "R3", "FT3"):
+    for need in ("F1", "F3", "R3", "FT3"):
         check(need in ids, "bad paper fails " + need)
+
+    check({f["id"]: f["status"] for f in d["findings"]}["A1"] == "WARN", "short abstract is a WARN, not a FAIL")
 
     hyg = tmp / "hyg"
     write(hyg, "\\documentclass[conference]{IEEEtran}\n\\begin{document}\\title{A Clear Title}\\maketitle\n"
@@ -53,16 +55,21 @@ def main():
     for k in ("LX1", "LX2", "LX3"):
         check(st[k] == "FAIL", k + " flags duplicate label / missing image / unbalanced env")
     check(st["T1"] == "PASS", "specific title passes with no topic")
+    check(st["F1"] == "PASS", "IEEEtran conference passes F1")
 
     ids_all = {f["id"] for f in d["findings"]}
     cats = {f["category"] for f in d["findings"]}
-    check(not ids_all & {"M3", "M4", "M5", "FT6"} and not any(i.startswith("R12.") for i in ids_all) and "Topic coverage" not in cats,
-          "no topic-specific findings")
+    check(not any(i.startswith(("M", "I")) and i[1:].isdigit() for i in ids_all) and not ids_all & {"FT5", "S-method", "S-order", "R9", "W4"},
+          "no course / review-paper specific findings")
+    check(st["L1"] == "INFO" and st["R2"] == "INFO", "no length or reference-count limit unless asked")
     check("topic" not in d["meta"], "no topic in meta")
 
     z = shutil.make_archive(str(tmp / "z"), "zip", str(hyg))
     d, _ = run(z)
     check(d["meta"]["main_file"] == "main.tex", "zip input works")
+
+    d, _ = run(hyg, "--min-words", "5000")
+    check({f["id"]: f["status"] for f in d["findings"]}["L1"] == "FAIL", "--min-words applies a limit when asked")
 
     d, rc = run(bad, "--stage", "draft")
     check(d["summary"]["FAIL"] > 0, "draft stage still reports FAILs on a broken paper")
