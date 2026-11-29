@@ -1,7 +1,7 @@
 ---
 name: deliverable-check
-description: Pre-delivery check for docx, pptx, xlsx and pdf files. Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
-version: '0.3.2'
+description: Pre-delivery check for docx, pptx, xlsx and pdf files, and for LaTeX source (.tex, .bib). Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
+version: '0.3.3'
 ---
 
 # Deliverable check
@@ -12,7 +12,7 @@ Script: `${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/deliverable_chec
 
 Formatting script: `${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/format_check.py` (needs `lxml`; it imports `SCRIPT`, so keep both files together). It scans a docx for Calibri in English text, code or command text inside a box, header or footer text besides page numbers, and self-notes; a pptx for a deck title repeated on the slides, source lines or image credits, and self-notes; and code files for comments. It never edits. Written below as `FORMAT`.
 
-If the work is a LaTeX paper (Overleaf `.zip`, folder or `main.tex`), also run the `check-latex` skill on it: it checks IEEE format, references, figures, labels and compile problems, which this skill does not.
+If the work is a LaTeX paper (Overleaf `.zip`, folder or `main.tex`), also run the `check-latex` skill on it: it checks IEEE format, references, figures, labels and compile problems, which this skill does not. `SCRIPT scan` reads `.tex` and `.bib` files (notes inside `%` comments, placeholders, tool marks, traps, citations) but `clean` does not edit them; fix those by hand.
 
 ## Global rule: requirements first
 
@@ -85,7 +85,7 @@ Ask Dawood only about: content the brief did not ask for, a reference list in th
 |---|---|---|
 | trap | manual | a trap word from the brief found in the file |
 | filename | manual | file name with underscores; rename unless the brief sets a naming rule |
-| comments | auto | Word comments, slide comments, cell notes, PDF annotations |
+| comments | auto | Word comments, slide comments, cell notes, PDF annotations; manual for `%` comment lines in `.tex` |
 | tracked_changes | auto | insertions, deletions, formatting revisions (accepted on clean) |
 | speaker_notes | auto | pptx notes |
 | slide_footer | auto | text in slide footer and date placeholders |
@@ -94,7 +94,7 @@ Ask Dawood only about: content the brief did not ask for, a reference list in th
 | note | manual | notes to the writer or student: "replace this with your", "ملاحظة للطالب", "قبل التسليم" |
 | residue | manual | chatbot phrases, tool and watermark marks, markdown symbols, copied citation markers, odd links |
 | ai_style | manual | machine-sounding patterns: not-X-but-Y contrasts, dashes as connectors, stock words, inflated or sales wording, stock closers, emoji, bold-label lists |
-| citations | optional or manual | dense paragraphs; the same citation repeated in one paragraph |
+| citations | optional or manual | dense paragraphs; the same citation repeated in one paragraph (docx, pptx, xlsx, tex; not pdf, where a page is not a paragraph, so only the totals are reported) |
 | hidden | manual | hidden text, slides and sheets |
 | format | manual | missing right-to-left direction, empty slides, error cells, blank pages. From `FORMAT`: Calibri in an English docx; code, command or output text inside a background box; header or footer text besides page numbers; the same text repeated on most slides; source lines and image credits on slides; self-notes; comments in code files. Project theme colors in a report are checked by eye |
 

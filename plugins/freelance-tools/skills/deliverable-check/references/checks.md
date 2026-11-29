@@ -29,6 +29,15 @@ Recognised forms: parenthetical `(Smith, 2020)`, `(Smith & Lee, 2020, p. 4)`, `(
 - Repeated citation: the same parenthetical or numeric citation twice in one paragraph. `clean --thin-citations` (docx only) keeps the first and removes later copies together with the space before them.
 - Narrative citations are never removed. A citation split across runs is skipped, so a few repeats can survive and show up in the re-scan.
 - pptx, xlsx and pdf report citations only. Editing them is a manual step.
+- PDF: pypdf returns a page as one block of text, so a page would count as one paragraph. Per-paragraph findings (dense, repeated) are therefore not reported for PDFs; only the totals and the per-1000-words rate are. Ignore a "citations in one paragraph" number from a PDF; check the source file instead.
+
+## LaTeX (.tex, .bib)
+
+- `scan` only. `clean` exits with a message, because editing LaTeX safely needs a human; `check-latex` covers format and compile problems.
+- Paragraphs are blocks split at blank lines and at `\begin`, `\end`, `\section`-family, `\item`, `\caption` and `\bibitem` lines; the report gives `file:line` of the block start.
+- Commands are stripped before the text rules run, so option brackets such as `[conference]` or `[htbp]` are not read as fill-in fields. `\cite{a,b}` counts as two citations (one per key); `\todo{...}` counts as a TODO marker.
+- `%` comments are kept in the scanned text (a note to the student often hides in one) and are also listed as a `comments` finding when they contain a letter. The official IEEE template has some; expect them.
+- `.bib` files go through the same text rules (tool marks, notes, traps). There is no reference-list language count for LaTeX.
 
 ## Fill-in fields
 

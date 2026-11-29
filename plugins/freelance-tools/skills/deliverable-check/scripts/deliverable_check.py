@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""deliverable-check: scan and clean docx, pptx, xlsx and pdf files before delivery.
+"""deliverable-check: scan and clean docx, pptx, xlsx and pdf files before delivery; scan LaTeX (.tex, .bib).
 
     deliverable_check.py scan  FILE... [--json] [--max-per-paragraph N] [--find WORD]... [--skip CATEGORY]...
     deliverable_check.py clean FILE... [-o OUT] [--author NAME] [--thin-citations]
@@ -7,6 +7,8 @@
 
 --skip drops a whole category from the report and, in `clean`, leaves that category untouched
 (use it when the task requirements contradict the check). Categories: see CATEGORIES.
+
+`clean` does not support .tex or .bib (edit those by hand, or use the check-latex skill for format checks).
 
 `scan` never modifies a file. `clean` always writes a new file (default
 <name>.clean.<ext> next to the original) and re-scans it.
@@ -212,8 +214,11 @@ def ref_stats(texts) -> dict:
     return {"entries": len(entries), "arabic": ar, "other": len(entries) - ar}
 
 
-def scan_text(F, paras, max_cites, thin_fix, field_fix="manual"):
-    """paras: list of (where, text). Adds placeholder, note, residue, trap and citation findings."""
+def scan_text(F, paras, max_cites, thin_fix, field_fix="manual", paragraph_cites=True):
+    """paras: list of (where, text). Adds placeholder, note, residue, trap and citation findings.
+
+    paragraph_cites=False (pdf): the extracted "paragraphs" are whole pages, so per-paragraph citation
+    findings would be meaningless; only the totals are reported."""
     fields = [f"{w}: {snippet(t, m)}" for w, t in paras for m in [FIELD.search(t)] if m]
     add(F, "placeholder", "fill-in field such as [Full name]", field_fix, len(fields), fields,
         "clean blanks the field and keeps its label (Student: [Full name] becomes Student:)."
@@ -260,13 +265,14 @@ def scan_text(F, paras, max_cites, thin_fix, field_fix="manual"):
         dup = len(keys) - len(set(keys))
         if dup:
             repeated.append(f"{where}: {dup} repeated")
-    add(F, "citations", f"paragraphs with more than {max_cites} citations", "manual", len(dense), dense,
-        "Suggest merging or dropping only with the user's approval.")
-    add(F, "citations", "same citation repeated inside one paragraph", thin_fix, len(repeated), repeated,
-        "clean --thin-citations keeps the first occurrence." if thin_fix == "optional" else "")
+    if paragraph_cites:
+        add(F, "citations", f"paragraphs with more than {max_cites} citations", "manual", len(dense), dense,
+            "Suggest merging or dropping only with the user's approval.")
+        add(F, "citations", "same citation repeated inside one paragraph", thin_fix, len(repeated), repeated,
+            "clean --thin-citations keeps the first occurrence." if thin_fix == "optional" else "")
     return {"words": words, "citations": total,
             "per_1000_words": round(total * 1000 / words, 1) if words else 0.0,
-            "max_in_paragraph": dense_max}
+            "max_in_paragraph": dense_max if paragraph_cites else None}
 
 
 # ---------------------------------------------------------------- OOXML package
@@ -633,9 +639,54 @@ def scan_pdf(path: Path, F, max_cites):
     if TOOL_TRACE.search(str(meta.get("/Title", ""))):
         add(F, "metadata", "tool name in metadata", "manual", 1, [f"Title={meta.get('/Title')}"])
     add(F, "format", "page without extractable text (blank or scanned)", "manual", len(blank), blank)
-    stats = scan_text(F, paras, max_cites, "manual")
+    stats = scan_text(F, paras, max_cites, "manual", paragraph_cites=False)
     stats["pages"] = len(reader.pages)
     return stats
+
+
+# ---------------------------------------------------------------- LaTeX (.tex, .bib)
+
+TEX_CITE = re.compile(r"\\(?:cite[a-z]*|parencite|textcite|autocite|footcite)\*?(?:\[[^\]]*\])*\{([^}]*)\}")
+TEX_BEGIN = re.compile(r"\\begin\{[^}]*\}(?:\s*\[[^\]]*\])*")
+TEX_CMD = re.compile(r"\\[A-Za-z@]+\*?(?:\s*\[[^\]]*\])*")
+TEX_BREAK = re.compile(r"\s*\\(?:begin|end|(?:sub)*section|paragraph|item|caption|bibitem)\b")
+TEX_COMMENT = re.compile(r"(?<!\\)%\s*(\S.*)")
+
+
+def tex_prose(text: str, keys: dict) -> str:
+    """Reduce LaTeX to prose the text rules can read. \\cite{a,b} becomes [1] [2] so the citation
+    counters work; option brackets such as [conference] or [htbp] are dropped so they are not read as
+    fill-in fields. Comments stay in (a note to the student often hides in one)."""
+    def cite(m):
+        return " ".join(f"[{keys.setdefault(k.strip(), len(keys) + 1)}]" for k in m.group(1).split(",") if k.strip())
+    text = TEX_CITE.sub(cite, text)
+    text = re.sub(r"\\todo\w*", "TODO ", text)
+    text = TEX_BEGIN.sub(" ", text)
+    text = TEX_CMD.sub(" ", text)
+    return text.replace("{", " ").replace("}", " ")
+
+
+def scan_tex(path: Path, F, max_cites):
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    keys: dict = {}
+    paras, start = [], 1
+    block: list = []
+    for n, line in enumerate(raw.splitlines() + [""], 1):
+        if block and TEX_BREAK.match(line):  # a sectioning, float or list command also ends a paragraph
+            paras.append((f"{path.name}:{start}", tex_prose("\n".join(block), keys)))
+            block = []
+        if line.strip():
+            if not block:
+                start = n
+            block.append(line)
+        elif block:
+            paras.append((f"{path.name}:{start}", tex_prose("\n".join(block), keys)))
+            block = []
+    comments = [f"{path.name}:{n}: {m.group(1)[:70]}" for n, line in enumerate(raw.splitlines(), 1)
+                for m in [TEX_COMMENT.search(line)] if m and LETTER.search(m.group(1))]
+    add(F, "comments", "LaTeX % comment lines (visible in the source you hand over)", "manual", len(comments), comments,
+        "Review each one; delete working notes. Official template comments also show here.")
+    return scan_text(F, paras, max_cites, "manual", "manual")
 
 
 # ---------------------------------------------------------------- scan driver
@@ -647,6 +698,8 @@ def scan_file(path: Path, max_cites: int = 3, traps=()) -> dict:
     ext = path.suffix.lower()
     if ext == ".pdf":
         kind, stats = "pdf", scan_pdf(path, F, max_cites)
+    elif ext in (".tex", ".bib"):
+        kind, stats = "latex", scan_tex(path, F, max_cites)
     elif ext in (".docx", ".pptx", ".xlsx"):
         pkg = Package(path)
         kind = kind_of(pkg)
@@ -669,7 +722,7 @@ def print_report(rep: dict):
     s = rep["stats"]
     print(f"{Path(rep['file']).name}  ({rep['kind']}, {s.get('words', 0):,} words, "
           f"{s.get('citations', 0)} citations = {s.get('per_1000_words', 0)} per 1000 words, "
-          f"max {s.get('max_in_paragraph', 0)} in one paragraph)")
+          f"max {'n/a' if s.get('max_in_paragraph', 0) is None else s.get('max_in_paragraph', 0)} in one paragraph)")
     r = s.get("references")
     if r:
         print(f"  reference list: {r['entries']} entries, {r['arabic']} Arabic, {r['other']} other")
@@ -978,6 +1031,8 @@ def clean_pdf(path: Path, out: Path, author: str) -> dict:
 
 def clean_file(path: Path, out: Path | None, author: str, thin: bool, max_cites: int,
                fields: bool = True, strip: bool = False, traps=()) -> int:
+    if path.suffix.lower() in (".tex", ".bib"):
+        sys.exit(f"clean does not support {path.suffix}: fix LaTeX by hand (the check-latex skill covers format and compile problems)")
     out = out or path.with_name(f"{path.stem}.clean{path.suffix}")
     if out.resolve() == path.resolve():
         sys.exit("refusing to overwrite the original file")
