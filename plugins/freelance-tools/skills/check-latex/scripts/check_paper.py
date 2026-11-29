@@ -484,14 +484,14 @@ def main():
 
     add("RV0", "Review method", "INFO", "Review type detected", "systematic review / PRISMA wording found" if systematic else "narrative / survey (no systematic-review wording)", S_REV)
     det("M1", "A bounded review question or research questions (RQ)", has(r"research question|review question|\bRQ\s?\d"), "question wording found", S_REV, hint="State the questions in the Introduction and answer each later")
-    det("M2", "Scope stated (what is in / out of the review)", has(r"\bscope\b|in[- ]scope|out[- ]of[- ]scope|scoping"), "scope wording found", S_REV)
+    det("M2", "Scope stated (what is in / out of the review; eligibility criteria count)", has(r"\bscope\b|in[- ]scope|out[- ]of[- ]scope|scoping|eligibility criteria|inclusion criteria"), "scope wording found", S_REV)
     inc, exc = has(r"\binclusion\b|selection criteria"), has(r"\bexclusion\b|selection criteria")
     det("M6", "Explicit inclusion and exclusion criteria", inc and exc, "inclusion=%s exclusion=%s" % (inc, exc), S_REV, sysst)
     pr = has(r"prisma"); nums = len(set(re.findall(r"\b(?:identified|screened|eligible|included|excluded|retrieved|duplicates?)\b", low + " " + " ".join(e["caption"].lower() for e in envs))))
     flowfig = any(re.search(r"prisma|flow|selection|screening", (e["caption"] + e["raw"]), re.I) for e in envs)
     det("M7", "Selection flow (identified > screened > eligible > included) with counts, PRISMA-style", pr and flowfig and nums >= 3,
         "PRISMA word=%s; flow float=%s; stage words=%d" % (pr, flowfig, nums), S_REV, sysst)
-    cs = re.search(r"(\d{1,3})\s+(?:primary\s+)?(?:studies|papers|articles|publications)\s+(?:were\s+)?(?:included|selected|retained|analy[sz]ed|reviewed)|corpus of (\d+)|final (?:set|corpus|sample) of (\d+)", prose, re.I)
+    cs = re.search(r"(\d{1,3})\s+(?:primary\s+)?(?:studies|papers|articles|publications)\s+(?:were\s+)?(?:included|selected|retained|analy[sz]ed|reviewed)|corpus of (\d+)|final (?:set|corpus|sample) (?:of|contains|comprises|includes) (\d+)|(?:retain|retaining|retained|include|including|included) (\d{1,3}) (?:peer-reviewed |primary )?(?:works|studies|papers|articles)", prose, re.I)
     det("M8", "Size of the reviewed corpus stated (number of included studies)", bool(cs), "found: %s" % (cs.group(0) if cs else "none"), S_REV, sysst)
     det("M9", "The reviewed work is organised (taxonomy, categories or themes), not listed one by one", has(r"taxonom|categori[sz]|classif|thematic|themes?\b"), "organising wording found", S_REV)
     det("M10", "Quality appraisal of included studies (criteria / rubric / risk of bias)", has(r"quality (assessment|appraisal|criteria)|critical appraisal|risk of bias|appraisal|rubric|quality score"), "appraisal wording found", S_REV, sysst)
