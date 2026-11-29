@@ -8,7 +8,7 @@ English: [README.en.md](README.en.md)
 
 | البلوقن | المهارات | ماذا يفعل |
 |---|---|---|
-| freelance-tools | project-analyzer, deliverable-check | تحليل مطلوب المشروع قبل التنفيذ، وفحص ملفات التسليم (docx وpptx وxlsx وpdf) قبل إرسالها وكتابة نسخة نظيفة. |
+| freelance-tools | project-analyzer, deliverable-check, check-latex | تحليل مطلوب المشروع قبل التنفيذ، وفحص ملفات التسليم (docx وpptx وxlsx وpdf) قبل إرسالها وكتابة نسخة نظيفة، وفحص فورمات IEEE وLaTeX لأي بحث بدون موضوع (`/check-latex`). |
 | google-forms-script-generator | google-forms-script-generator | تحويل أسئلة استبيان إلى سكربت Apps Script يبني Google Form. |
 | user-docx | user-docx | إنشاء ملفات Word وتعديلها، مع التعليقات والتعديلات المتتبعة وتحويل Markdown إلى Word. |
 | arabic-docx-pptx | arabic-docx, english-docx, arabic-pptx | وورد عربي وإنجليزي وبوربوينت عربي. تُنسخ مهاراته تلقائياً من ريبو المصدر (انظر أدناه). |
@@ -63,3 +63,11 @@ python3 tests/run_tests.py
 ## الرخصة
 
 MIT
+
+## اختبار check-latex
+
+```
+python3 tests/test_check_latex.py
+```
+
+بدون مكتبات إضافية. استخدام مباشر: `python3 plugins/freelance-tools/skills/check-latex/scripts/check_paper.py paper.zip`.

@@ -8,7 +8,7 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 
 | Plugin | Skills | What it does |
 |---|---|---|
-| freelance-tools | project-analyzer, deliverable-check | Analyzes a new project brief before work starts, and checks delivery files (docx, pptx, xlsx, pdf) before sending, then writes a clean copy. |
+| freelance-tools | project-analyzer, deliverable-check, check-latex | Analyzes a new project brief before work starts, checks delivery files (docx, pptx, xlsx, pdf) before sending and writes a clean copy, and checks any paper's IEEE / LaTeX format with no topic (`/check-latex`). |
 | google-forms-script-generator | google-forms-script-generator | Turns survey questions into an Apps Script that builds the Google Form. |
 | user-docx | user-docx | Creates and edits Word files, including comments, tracked changes and Markdown to Word. |
 | arabic-docx-pptx | arabic-docx, english-docx, arabic-pptx | Arabic and English Word and Arabic right-to-left PowerPoint. Its skills are copied automatically from the source repo (see below). |
@@ -63,3 +63,11 @@ The PDF case needs LibreOffice.
 ## License
 
 MIT
+
+## Testing check-latex
+
+```
+python3 tests/test_check_latex.py
+```
+
+Stdlib only. Direct use: `python3 plugins/freelance-tools/skills/check-latex/scripts/check_paper.py paper.zip`.

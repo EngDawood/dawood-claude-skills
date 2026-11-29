@@ -1,7 +1,7 @@
 ---
 name: deliverable-check
 description: Pre-delivery check for docx, pptx, xlsx and pdf files. Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
-version: '0.3.1'
+version: '0.3.2'
 ---
 
 # Deliverable check
@@ -11,6 +11,8 @@ A delivered file carries only what the brief asked for, in the brief's language,
 Script: `${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/deliverable_check.py` (needs `lxml` and `pypdf`; install with `pip install --break-system-packages lxml pypdf` when the import fails). Written below as `SCRIPT`.
 
 Formatting script: `${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/format_check.py` (needs `lxml`; it imports `SCRIPT`, so keep both files together). It scans a docx for Calibri in English text, code or command text inside a box, header or footer text besides page numbers, and self-notes; a pptx for a deck title repeated on the slides, source lines or image credits, and self-notes; and code files for comments. It never edits. Written below as `FORMAT`.
+
+If the work is a LaTeX paper (Overleaf `.zip`, folder or `main.tex`), also run the `check-latex` skill on it: it checks IEEE format, references, figures, labels and compile problems, which this skill does not.
 
 ## Global rule: requirements first
 

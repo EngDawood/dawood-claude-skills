@@ -1,7 +1,7 @@
 {
   "name": "freelance-tools",
-  "version": "0.5.0",
-  "description": "Daily freelance skills: project analyzer and pre-delivery file check.",
+  "version": "0.6.0",
+  "description": "Daily freelance skills: project analyzer, pre-delivery file check and LaTeX/IEEE paper check.",
   "author": {
     "name": "EngDawood",
     "url": "https://engdawood.com"
