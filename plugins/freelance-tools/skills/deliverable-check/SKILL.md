@@ -1,7 +1,7 @@
 ---
 name: deliverable-check
 description: Pre-delivery check for docx, pptx, xlsx and pdf files, for LaTeX source (.tex, .bib), and for Claude Docs and Claude Slides (exported first). Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
-version: '0.3.5'
+version: '0.3.6'
 ---
 
 # Deliverable check
@@ -49,7 +49,7 @@ Dawood's standing defaults. Apply them without asking (subject to the global rul
 
 - No speaker notes. `clean` removes them; never add new ones.
 - No sources and no image credits on the slides, and no references slide, unless the brief asks for them.
-- No deck title or author name repeated on every slide as a footer. Only slide numbers.
+- No deck title, topic or section name, or author name repeated on every slide, in a footer or anywhere else on the slide. Only slide numbers. A slide's own heading is not a repeat.
 
 ### Report formatting
 

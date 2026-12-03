@@ -319,7 +319,7 @@ def scan_pptx(pkg: dc.Package, F: list, skip=()) -> dict:
     repeated = [f"{tx[:50]} (on {len(v)} of {len(slides)} slides)" for tx, v in seen.items() if len(v) >= need]
     if "slide-repeat" not in skip:
         dc.add(F, "format", "same text repeated on most slides", "manual", len(repeated), repeated,
-               "A deck title or name used as a footer. Keep only slide numbers.")
+               "A deck title, topic, section name or author name repeated on the slides (footer or elsewhere). Keep only slide numbers.")
     if "slide-sources" not in skip:
         dc.add(F, "format", "source line or image credit on a slide", "manual", len(sources), sources,
                "Do not put sources or image credits on slides, unless the brief asks for them.")
