@@ -1,7 +1,7 @@
 ---
 name: deliverable-check
-description: Pre-delivery check for docx, pptx, xlsx and pdf files, and for LaTeX source (.tex, .bib). Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
-version: '0.3.4'
+description: Pre-delivery check for docx, pptx, xlsx and pdf files, for LaTeX source (.tex, .bib), and for Claude Slides (checked directly) and Claude Docs (exported first). Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
+version: '0.4.0'
 ---
 
 # Deliverable check
@@ -13,6 +13,14 @@ Script: `${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/deliverable_chec
 Formatting script: `${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/format_check.py` (needs `lxml`; it imports `SCRIPT`, so keep both files together). It scans a docx for Calibri in English text, code or command text inside a box, header or footer text besides page numbers, and self-notes; a pptx for a deck title repeated on the slides, source lines or image credits, and self-notes; and code files for comments. It never edits. Written below as `FORMAT`.
 
 If the work is a LaTeX paper (Overleaf `.zip`, folder or `main.tex`), also run the `check-latex` skill on it: it checks IEEE format, references, figures, labels and compile problems, which this skill does not. `SCRIPT scan` reads `.tex` and `.bib` files (notes inside `%` comments, placeholders, tool marks, traps, citations) but `clean` does not edit them; fix those by hand.
+
+## Claude Slides and Claude Docs
+
+Only when Dawood asks for the check on a Claude Slides deck or a Claude Doc; never start it on your own when one is merely mentioned or linked.
+
+**Slides: check directly, no export.** A deck is plain files (`project/deck.json`, `project/deck.css`, `project/slides/<id>.html`, speaker notes in each slide's `<aside>`). Read them with the Artifact tool (`action: "read"`, `paths` = `project/deck.json` plus every slide in its `order`), then run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/slides_check.py scan DIR --find WORD... --skip NAME...` on the folder the read saved. It reports speaker notes, repeated deck title or topic, sources and credits, self-notes, comments in code, placeholders, trap words, residue and `ai_style`. `clean DIR -o OUT` writes the slide files with notes removed; publish them back to the same deck with `root` = OUT. Fix the rest by editing the slide files and publishing again, as the deck's own instructions say. Follow Steps 1 to 6 with `slides_check.py` in place of `SCRIPT` and `FORMAT`. Not covered: viewer comments (a separate store), project theme colors, picture content. If the deck goes to the client as a `.pptx`, export it and also run the normal check on that file, because metadata and footers exist only there.
+
+**Docs: export first.** Export a Claude Doc to `.docx` (Claude Docs `export`, or the `arabic-docx` / `english-docx` skill) and follow Steps 1 to 6 on that file. If the export is not possible, say so and stop; do not check from a screenshot or pasted text.
 
 ## Global rule: requirements first
 
@@ -43,7 +51,7 @@ Dawood's standing defaults. Apply them without asking (subject to the global rul
 
 - No speaker notes. `clean` removes them; never add new ones.
 - No sources and no image credits on the slides, and no references slide, unless the brief asks for them.
-- No deck title or author name repeated on every slide as a footer. Only slide numbers.
+- No deck title, topic or section name, or author name repeated on every slide, in a footer or anywhere else on the slide. Only slide numbers. A slide's own heading is not a repeat.
 
 ### Report formatting
 
