@@ -33,22 +33,27 @@ halves, and both are required:
    options where the tool has them (pptxgenjs: `rtlMode: true, align: 'right',
    lang: 'ar-SA'` on each text call); the next step is the guarantee either way.
 
-4. **Run the RTL pass** on the generated file: a short Python + lxml program
-   you write by the *RTL pass* section of `references/ooxml-rtl.md`
-   (`pip install lxml` when the import fails). It sets `rtl="1"`, right
-   alignment, `lang="ar-SA"`, the complex-script font and table direction on
-   every Arabic paragraph, in slides, layouts and masters, then re-checks its
-   own output. Resolve each warning by retyping that string in logical order in
-   the generator source, then regenerate.
+4. **Run the RTL pass** on the generated file with the bundled script
+   (`pip install lxml` when the import fails):
+   `python3 <skill dir>/scripts/rtl_pass.py deck.pptx` writes `deck.rtl.pptx`.
+   It sets `rtl="1"`, right alignment, `lang="ar-SA"`, the complex-script font,
+   text-box column order and table direction on every Arabic paragraph, in
+   slides, layouts and masters, then re-reads its output. `--check` only reports;
+   `--keep-template` leaves layouts and masters alone; `--skip-tables` leaves
+   table direction alone. With no Python available, write the same pass by the
+   *RTL pass* section of `references/ooxml-rtl.md`. Resolve each warning by
+   retyping that string in logical order in the generator source, then
+   regenerate.
    Done when the re-check reports 0 issues and 0 warnings.
 
-5. **Look at every slide.** Render (`soffice --headless --convert-to pdf`, then
-   `pdftoppm -png -r 60`) and view each image. On each slide confirm: the period
-   sits at the left end of its sentence, each number sits to the right of its
-   heading, and the layout matches the mirror table.
-   Done when every slide image has been viewed and passes all three.
+5. **Review every slide.** Render (`soffice --headless --convert-to pdf`, then
+   `pdftoppm -png -r 60`), view each image, and check it against
+   `references/review-checklist.md` (overflow, overlap, contrast, then the
+   Arabic checks).
+   Done when every slide image has been viewed and every checklist row holds.
 
-To repair an existing Arabic deck, start at step 4. Leave masters and layouts
+To repair an existing Arabic deck, start at step 4 (run `--check` first to see
+what is wrong). Leave masters and layouts
 untouched when they belong to a template that must stay as it is, and leave
 table direction alone when the columns were already reversed by hand.
 
@@ -92,9 +97,11 @@ reading order.
 
 ## References
 
-- `references/ooxml-rtl.md`: the RTL pass (step 4) and the exact XML it writes.
-  Read at step 4, when editing slide XML by hand (for example inside the
-  PowerPoint add-in), or when a renderer still shows a direction fault after
-  the pass reports 0 issues.
+- `scripts/rtl_pass.py`: the RTL pass (step 4), run as a command.
+- `references/ooxml-rtl.md`: the rules the script applies and the exact XML it
+  writes. Read it when editing slide XML by hand (for example inside the
+  PowerPoint add-in), when no Python is available, or when a renderer still
+  shows a direction fault after the pass reports 0 issues.
+- `references/review-checklist.md`: the slide review (step 5).
 - `references/shapes-and-diagrams.md`: read when the deck needs shapes, a
   process flow, a timeline, an org chart, or the user asks for SmartArt.
