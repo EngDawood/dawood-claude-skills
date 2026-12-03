@@ -1,7 +1,7 @@
 ---
 name: deliverable-check
-description: Pre-delivery check for docx, pptx, xlsx and pdf files, and for LaTeX source (.tex, .bib). Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
-version: '0.3.4'
+description: Pre-delivery check for docx, pptx, xlsx and pdf files, for LaTeX source (.tex, .bib), and for Claude Docs and Claude Slides (exported first). Removes what must not reach the client (comments, tracked changes, speaker notes, slide footers, metadata, fill-in fields, notes to the writer or student, chatbot residue, tool marks, unrequested in-text citations, brief traps), checks the file against the brief, then writes a clean copy. Triggers on "ready to deliver", "check before sending", "قبل التسليم", "نظّف الملف", "راجع الملف للتسليم".
+version: '0.3.5'
 ---
 
 # Deliverable check
@@ -13,6 +13,12 @@ Script: `${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/deliverable_chec
 Formatting script: `${CLAUDE_PLUGIN_ROOT}/skills/deliverable-check/scripts/format_check.py` (needs `lxml`; it imports `SCRIPT`, so keep both files together). It scans a docx for Calibri in English text, code or command text inside a box, header or footer text besides page numbers, and self-notes; a pptx for a deck title repeated on the slides, source lines or image credits, and self-notes; and code files for comments. It never edits. Written below as `FORMAT`.
 
 If the work is a LaTeX paper (Overleaf `.zip`, folder or `main.tex`), also run the `check-latex` skill on it: it checks IEEE format, references, figures, labels and compile problems, which this skill does not. `SCRIPT scan` reads `.tex` and `.bib` files (notes inside `%` comments, placeholders, tool marks, traps, citations) but `clean` does not edit them; fix those by hand.
+
+## Claude Docs and Claude Slides
+
+Only when Dawood asks for the check on a Claude Doc or a Claude Slides deck; never start it on your own when one is merely mentioned or linked.
+
+The check runs on a file, so export first: a Claude Doc to `.docx` (Claude Docs `export`, or the `arabic-docx` / `english-docx` skill when the doc is Arabic or plain English), a Slides deck to `.pptx` (download from the Slides artifact). Save the export in the working folder, then follow Steps 1 to 6 on that file as for any docx or pptx. The live doc or deck is not edited; the clean file is the delivery. When the export is not possible, say so and stop; do not check from a screenshot or pasted text.
 
 ## Global rule: requirements first
 
