@@ -5,3 +5,15 @@
 - Cause: IEEEtran prints "Abstract—" by design; survey tables use \checkmark and $\rightarrow$ for before/after results.
 - Example: `Abstract—Edge and fog ...`, `Edge-assisted IoT ✓ ✓`, `Acc 84.3% → 97.1%`.
 - Fix idea: skip the ai_style dash rule on "Abstract—"/"Index Terms—" and the arrow/check rule inside table text for LaTeX-built PDFs.
+
+## 2026-12-06 · scan crashes on .py files
+- Trouble: `deliverable_check.py scan report.docx script.py` stops with `ValueError: unsupported file type: .py` and prints nothing for the docx either.
+- Cause: scan_file only handles docx, pptx, xlsx, pdf and tex; code files are read only by format_check.py.
+- Example: `scan "Report.docx" run.py` fails; `scan "Report.docx"` and `format_check.py "Report.docx" run.py` both work.
+- Fix idea: have scan skip code files with a one-line note, or say in SKILL.md that code files go to FORMAT only.
+
+## 2026-12-06 · citation count on technical reports is mostly parentheticals
+- Trouble: a report with no citations shows "15 citations" and `--strip-citations` would cut the text.
+- Cause: the counter treats short parentheses such as "(N = 8)" or "(Figure 7, right)" as in-text citations.
+- Example: `Subcarriers are orthogonal for every N tested (8, 16, 32)` counts as one citation.
+- Fix idea: before clean, check what the counter matched; run clean without `--strip-citations` when the brief has no sources.
