@@ -17,3 +17,9 @@
 - Cause: the counter treats short parentheses such as "(N = 8)" or "(Figure 7, right)" as in-text citations.
 - Example: `Subcarriers are orthogonal for every N tested (8, 16, 32)` counts as one citation.
 - Fix idea: before clean, check what the counter matched; run clean without `--strip-citations` when the brief has no sources.
+
+## 2026-12-08 · clean crashes on LaTeX PDFs with links
+- Trouble: `clean paper.pdf` stops with `TypeError: object of type 'IndirectObject' has no len()` and writes no file.
+- Cause: clean_pdf takes len() of a page's /Annots, which XeTeX-style output stores as an indirect reference.
+- Example: a hyperref document built with Tectonic, `12 0 obj << /Annots 40 0 R >>`.
+- Fix idea: call `.get_object()` on /Annots first; until then use `PdfWriter(clone_from=src)` with `metadata = None`.
