@@ -23,3 +23,10 @@
 - Cause: clean_pdf takes len() of a page's /Annots, which XeTeX-style output stores as an indirect reference.
 - Example: a hyperref document built with Tectonic, `12 0 obj << /Annots 40 0 R >>`.
 - Fix idea: call `.get_object()` on /Annots first; until then use `PdfWriter(clone_from=src)` with `metadata = None`.
+
+## 2026-12-14 · zip deliverables and MATLAB files are not scanned
+- Trouble: `scan report.docx project.zip` fails with `unsupported file type: .zip`; `.m` files fail the same way and format_check says "no formatting checks".
+- Cause: neither script opens archives, and MATLAB `%` comments are not in the code-comment rules.
+- Example: a submission zip holding the report plus `main.m` with `%% header` blocks; comments must be counted by hand (`grep -c "^\s*%"`).
+- Fix idea: unpack a zip into a temp folder and scan each member; add `.m` (`%`, `%%`) to the code-comment check.
+- Also: the placeholder rule flags math brackets such as `K/[(Ls + R)(Js + b)]`; never run clean on that finding, it would blank the formula.
