@@ -48,9 +48,13 @@ Check these during the rewrite:
 - Hidden actor: passive voice or a missing subject where the actor matters.
 - Decorated headings: title case on every word, emojis, a heading repeated by the first sentence under it.
 - Every paragraph ending on the same kind of moral.
+- Self-referential provenance: a sentence that explains how the document itself was produced rather than reporting a finding ("all results come from the scripts delivered with this report", "the model built in this file..."). Cut it; a reader does not need the file to vouch for itself.
+- Pre-announced conclusion: an intro or opening paragraph that states the outcome before any evidence ("...and designs a controller that meets the specifications...", "...successfully demonstrates..."). Move the verdict to where the evidence supports it, or drop the claim from the intro and let the result section state it once.
+- Repeated self-validation: a caption or sentence restating a check the body text just made one sentence earlier ("(confirmed by Simulink)" right after a paragraph already said the two outputs agree; "in the editor"/"in the interface" added to a screenshot caption that adds no information). Keep the validation claim once, in whichever spot actually needs it, and drop the repeat.
 
 ## Guard rails
 
 - A pattern is a default someone may have chosen on purpose. Several together are the signal, and one lone sighting is a prompt to read the sentence, not an order to change it.
 - Keep specific, odd, human details: a real place, an aside, an honest mixed feeling.
 - Removing patterns is half the job. The result must still sound like a person who has something to say.
+- A labeled field that comes from the brief's own template (a cover page's "Instructor:", "Student name:", "Student ID:") or a per-item answer list the brief explicitly asks for is not a bold-label finding. Leave it as written, even when several such lines sit together.
