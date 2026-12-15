@@ -44,6 +44,11 @@
       "name": "self-learning-skills",
       "source": "./plugins/self-learning-skills",
       "description": "Turns the lessons of a chat into a new skill or an update to an existing one. Synced from the source repo."
+    },
+    {
+      "name": "matlab-simulink-codegen",
+      "source": "./plugins/matlab-simulink-codegen",
+      "description": "Builds Simulink models from generated MATLAB code (no local Simulink available), with a non-deliverable screenshot/verification helper."
     }
   ]
 }
