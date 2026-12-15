@@ -1,0 +1,11 @@
+{
+  "name": "matlab-simulink-codegen",
+  "version": "0.1.0",
+  "description": "Writes MATLAB code that builds a Simulink model via the Simulink API, plus a non-deliverable helper that screenshots the diagram and results for Claude to check.",
+  "author": {
+    "name": "EngDawood",
+    "url": "https://engdawood.com"
+  },
+  "license": "MIT",
+  "homepage": "https://engdawood.com"
+}
