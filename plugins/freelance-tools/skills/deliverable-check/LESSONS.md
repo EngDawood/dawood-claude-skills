@@ -30,3 +30,9 @@
 - Example: a submission zip holding the report plus `main.m` with `%% header` blocks; comments must be counted by hand (`grep -c "^\s*%"`).
 - Fix idea: unpack a zip into a temp folder and scan each member; add `.m` (`%`, `%%`) to the code-comment check.
 - Also: the placeholder rule flags math brackets such as `K/[(Ls + R)(Js + b)]`; never run clean on that finding, it would blank the formula.
+
+## 2026-12-15 · ai_style misses genuine self-referential filler and flags required labels instead
+- Trouble: scan's bold-label rule flags a report's cover-page identity fields and a brief-mandated per-item answer list as ai_style, while real filler sentences elsewhere pass unflagged.
+- Cause: the rule only matches "label:" repetition; it has no check for a paragraph that explains the document's own provenance or pre-announces a result ("all results come from the scripts delivered with this report", "that meets the specifications" stated before any evidence, a figure caption padded with "in the editor" or a validation claim already made one sentence earlier and then repeated in the next caption).
+- Example: an intro reading "...and designs a controller that meets the specifications..." before any result is shown, followed later by "All data come from the scripts delivered with this report (script.m runs the tasks)."; a caption "Model.ext in the Editor and its scope" where "in the Editor" adds nothing; a table caption repeating "(confirmed by X)" right after the body text already said so.
+- Fix idea: add an ai_style category for self-referential provenance/compliance sentences ("delivered with this report", "meets the specifications" stated pre-emptively) and for a validation claim repeated in a caption immediately after the body text states it; do not flag label-before-colon lines that match a brief's own template fields or an explicitly requested per-item structure.
