@@ -18,7 +18,7 @@ Rules adapted from the humanizer skill (blader, MIT). They are regex heuristics,
 - One sighting flags a paragraph: not-X-but-Y contrasts (English and Arabic forms), stock closers, deep-sounding sayings, staged run-ups, arguments with no one, em or spaced dashes, inflated or sales wording, strong stock words (delve, tapestry, pivotal, underscore, showcase), -ing riders, unnamed authorities, knowledge-limit hedges, emoji and arrows.
 - Two different words flag a paragraph: common words that are honest on their own (additionally, crucial, enhance, robust, landscape, valuable, "serves as", "plays a key role", and a few Arabic stock phrases).
 - docx only: three or more paragraphs that open with a bold label ending in a colon.
-- Not detected: forced triads, repeated sentence openings, stacked qualifiers, hidden actors. `references/humanizer-rules.md` lists them for the rewrite pass.
+- Not detected: forced triads, repeated sentence openings, stacked qualifiers, inflated expressions ("this enables you to"), filler transitions, flat sentence rhythm, standalone paragraphs, manufactured emphasis, hidden actors. `references/humanizer-rules.md` lists them for the rewrite pass.
 - Quoted text is not skipped. Ignore a finding that sits inside a quotation.
 
 ## Citation heuristics
