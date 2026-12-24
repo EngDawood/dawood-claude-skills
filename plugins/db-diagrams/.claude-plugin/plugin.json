@@ -1,0 +1,11 @@
+{
+  "name": "db-diagrams",
+  "version": "0.1.0",
+  "description": "Database diagrams as editable draw.io files: EER Chen notation and relational schema.",
+  "author": {
+    "name": "EngDawood",
+    "url": "https://engdawood.com"
+  },
+  "license": "MIT",
+  "homepage": "https://engdawood.com"
+}

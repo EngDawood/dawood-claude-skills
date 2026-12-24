@@ -1,0 +1,35 @@
+{
+  "title": "Restaurant Management System: EER Diagram",
+  "grid": [100, 100],
+  "entities": [
+    {"name": "CUSTOMER", "at": [3, 8.5], "attributes": ["*Customer_ID", "Name", "Phone", "Email"]},
+    {"name": "ORDER", "at": [10, 4.5], "attributes": ["*Order_ID", "Order_Date", "Order_Time", "/Total_Amount"]},
+    {"name": "PAYMENT", "at": [10, 1.1], "attributes": ["*Payment_ID", "Amount", "Method", "Pay_DateTime"]},
+    {"name": "RESTAURANT_TABLE", "at": [10, 8.5], "attributes": ["*Table_No", "Capacity", "Status"]},
+    {"name": "RESERVATION", "at": [10, 12.5], "attributes": ["*Res_ID", "Res_Date", "Res_Time", "Party_Size"]},
+    {"name": "MENU_ITEM", "at": [19, 4.5], "attributes": ["*Item_ID", "Item_Name", "Price", "Description", "Category"]},
+    {"name": "INGREDIENT", "at": [23.5, 4.5], "attributes": ["*Ingredient_ID", "Ing_Name", "Unit", "Stock_Qty"]},
+    {"name": "SUPPLIER", "at": [23.5, 1.0], "attributes": ["*Supplier_ID", "Sup_Name", "Sup_Phone", "Sup_Email"]},
+    {"name": "EMPLOYEE", "at": [18.5, 9.0], "attributes": ["*Emp_ID", "Emp_Name", "Phone", "Hire_Date", "Job_Role"]},
+    {"name": "BRANCH", "at": [24.5, 9.0], "attributes": ["*Branch_ID", "Branch_Name", "Location", "Phone"]},
+    {"name": "WAITER", "at": [15.5, 12.5], "attributes": ["Section"]},
+    {"name": "CHEF", "at": [21.5, 12.5], "attributes": ["Specialty"]}
+  ],
+  "relationships": [
+    {"name": "PLACES", "at": [6.2, 6.5], "ends": [{"entity": "CUSTOMER", "card": "1"}, {"entity": "ORDER", "card": "N", "total": true}]},
+    {"name": "MAKES", "at": [6.2, 10.5], "ends": [{"entity": "CUSTOMER", "card": "1"}, {"entity": "RESERVATION", "card": "N", "total": true}]},
+    {"name": "SEATED_AT", "at": [10, 6.5], "ends": [{"entity": "RESTAURANT_TABLE", "card": "1"}, {"entity": "ORDER", "card": "N", "total": true}]},
+    {"name": "RESERVES", "at": [10, 10.5], "ends": [{"entity": "RESERVATION", "card": "M", "total": true}, {"entity": "RESTAURANT_TABLE", "card": "N"}]},
+    {"name": "HANDLES", "at": [12.75, 8.5], "ends": [{"entity": "WAITER", "card": "1"}, {"entity": "ORDER", "card": "N", "total": true}]},
+    {"name": "ASSIGNED_TO", "at": [12.75, 12.5], "ends": [{"entity": "WAITER", "card": "1"}, {"entity": "RESERVATION", "card": "N", "total": true}]},
+    {"name": "PAID_BY", "at": [10, 2.8], "ends": [{"entity": "ORDER", "card": "1"}, {"entity": "PAYMENT", "card": "1", "total": true}]},
+    {"name": "CONTAINS", "at": [14.5, 4.5], "ends": [{"entity": "ORDER", "card": "M", "total": true}, {"entity": "MENU_ITEM", "card": "N"}], "attributes": ["Quantity", "Subtotal"]},
+    {"name": "REQUIRES", "at": [21.25, 4.5], "ends": [{"entity": "MENU_ITEM", "card": "M", "total": true}, {"entity": "INGREDIENT", "card": "N"}], "attributes": ["Qty_Needed"]},
+    {"name": "SUPPLIES", "at": [23.5, 2.75], "ends": [{"entity": "SUPPLIER", "card": "1", "total": true}, {"entity": "INGREDIENT", "card": "N", "total": true}]},
+    {"name": "WORKS_FOR", "at": [21.5, 9.0], "ends": [{"entity": "EMPLOYEE", "card": "N", "total": true}, {"entity": "BRANCH", "card": "1"}]}
+  ],
+  "specializations": [
+    {"super": "EMPLOYEE", "at": [18.5, 10.8], "kind": "d", "total": false, "defining_attr": "Job_Role",
+     "subs": ["WAITER", "CHEF"], "conditions": {"WAITER": "Waiter", "CHEF": "Chef"}}
+  ]
+}

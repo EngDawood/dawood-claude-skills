@@ -1,0 +1,30 @@
+{
+  "title": "Restaurant Management System: Relational Schema",
+  "relations": [
+    {"name": "SUPPLIER", "attributes": ["Supplier_ID", "Sup_Name", "Sup_Phone", "Sup_Email"], "pk": ["Supplier_ID"]},
+    {"name": "INGREDIENT", "attributes": ["Ingredient_ID", "Ing_Name", "Unit", "Stock_Qty", "Supplier_ID"], "pk": ["Ingredient_ID"],
+     "fks": [{"attr": "Supplier_ID", "ref": "SUPPLIER.Supplier_ID"}]},
+    {"name": "MENU_ITEM", "attributes": ["Item_ID", "Item_Name", "Description", "Price", "Category"], "pk": ["Item_ID"]},
+    {"name": "MENU_ITEM_INGREDIENT", "attributes": ["Item_ID", "Ingredient_ID", "Qty_Needed"], "pk": ["Item_ID", "Ingredient_ID"],
+     "fks": [{"attr": "Item_ID", "ref": "MENU_ITEM.Item_ID"}, {"attr": "Ingredient_ID", "ref": "INGREDIENT.Ingredient_ID"}]},
+    {"name": "BRANCH", "attributes": ["Branch_ID", "Branch_Name", "Location", "Branch_Phone"], "pk": ["Branch_ID"]},
+    {"name": "EMPLOYEE", "attributes": ["Emp_ID", "Emp_Name", "Emp_Phone", "Hire_Date", "Job_Role", "Branch_ID"], "pk": ["Emp_ID"],
+     "fks": [{"attr": "Branch_ID", "ref": "BRANCH.Branch_ID"}]},
+    {"name": "WAITER", "attributes": ["Emp_ID", "Section"], "pk": ["Emp_ID"],
+     "fks": [{"attr": "Emp_ID", "ref": "EMPLOYEE.Emp_ID"}]},
+    {"name": "CHEF", "attributes": ["Emp_ID", "Specialty"], "pk": ["Emp_ID"],
+     "fks": [{"attr": "Emp_ID", "ref": "EMPLOYEE.Emp_ID"}]},
+    {"name": "CUSTOMER", "attributes": ["Customer_ID", "Cust_Name", "Cust_Phone", "Email"], "pk": ["Customer_ID"]},
+    {"name": "RESTAURANT_TABLE", "attributes": ["Table_No", "Capacity", "Status"], "pk": ["Table_No"]},
+    {"name": "RESERVATION", "attributes": ["Res_ID", "Res_Date", "Res_Time", "Party_Size", "Customer_ID", "Waiter_ID"], "pk": ["Res_ID"],
+     "fks": [{"attr": "Customer_ID", "ref": "CUSTOMER.Customer_ID"}, {"attr": "Waiter_ID", "ref": "WAITER.Emp_ID"}]},
+    {"name": "RESERVATION_TABLE", "attributes": ["Res_ID", "Table_No"], "pk": ["Res_ID", "Table_No"],
+     "fks": [{"attr": "Res_ID", "ref": "RESERVATION.Res_ID"}, {"attr": "Table_No", "ref": "RESTAURANT_TABLE.Table_No"}]},
+    {"name": "CUSTOMER_ORDER", "attributes": ["Order_ID", "Order_Date", "Order_Time", "Customer_ID", "Table_No", "Waiter_ID"], "pk": ["Order_ID"],
+     "fks": [{"attr": "Customer_ID", "ref": "CUSTOMER.Customer_ID"}, {"attr": "Table_No", "ref": "RESTAURANT_TABLE.Table_No"}, {"attr": "Waiter_ID", "ref": "WAITER.Emp_ID"}]},
+    {"name": "ORDER_DETAILS", "attributes": ["Order_ID", "Item_ID", "Quantity", "Subtotal"], "pk": ["Order_ID", "Item_ID"],
+     "fks": [{"attr": "Order_ID", "ref": "CUSTOMER_ORDER.Order_ID"}, {"attr": "Item_ID", "ref": "MENU_ITEM.Item_ID"}]},
+    {"name": "PAYMENT", "attributes": ["Payment_ID", "Amount", "Method", "Pay_DateTime", "Order_ID"], "pk": ["Payment_ID"],
+     "fks": [{"attr": "Order_ID", "ref": "CUSTOMER_ORDER.Order_ID"}]}
+  ]
+}

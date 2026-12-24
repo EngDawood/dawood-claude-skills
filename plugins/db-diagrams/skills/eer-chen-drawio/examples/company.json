@@ -1,0 +1,18 @@
+{
+  "title": "COMPANY (Elmasri/Navathe), notation coverage test",
+  "grid": [100, 100],
+  "entities": [
+    {"name": "EMPLOYEE", "at": [3, 4], "attributes": ["*Ssn", {"name": "Name", "parts": ["Fname", "Minit", "Lname"]}, "Bdate", "Address", "Salary", "Sex"]},
+    {"name": "DEPARTMENT", "at": [11, 4], "attributes": ["*Number", "*Name", "{Locations}", "/Number_of_employees"]},
+    {"name": "PROJECT", "at": [11, 10], "attributes": ["*Number", "*Name", "Location"]},
+    {"name": "DEPENDENT", "at": [3, 10], "weak": true, "attributes": ["_Name", "Sex", "Birth_date", "Relationship"]}
+  ],
+  "relationships": [
+    {"name": "WORKS_FOR", "at": [7, 3], "ends": [{"entity": "EMPLOYEE", "card": "N", "total": true}, {"entity": "DEPARTMENT", "card": "1", "total": true}]},
+    {"name": "MANAGES", "at": [7, 5.2], "ends": [{"entity": "EMPLOYEE", "card": "1"}, {"entity": "DEPARTMENT", "card": "1", "total": true}], "attributes": ["Start_date"]},
+    {"name": "CONTROLS", "at": [11, 7], "ends": [{"entity": "DEPARTMENT", "card": "1"}, {"entity": "PROJECT", "card": "N", "total": true}]},
+    {"name": "WORKS_ON", "at": [7, 8], "ends": [{"entity": "EMPLOYEE", "card": "M", "total": true}, {"entity": "PROJECT", "card": "N", "total": true}], "attributes": ["Hours"]},
+    {"name": "SUPERVISION", "at": [0, 1.5], "ends": [{"entity": "EMPLOYEE", "card": "1", "role": "supervisor"}, {"entity": "EMPLOYEE", "card": "N", "role": "supervisee"}]},
+    {"name": "DEPENDENTS_OF", "at": [3, 7], "identifying": true, "ends": [{"entity": "EMPLOYEE", "card": "1"}, {"entity": "DEPENDENT", "card": "N", "total": true}]}
+  ]
+}

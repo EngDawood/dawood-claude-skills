@@ -49,6 +49,11 @@
       "name": "matlab-simulink-codegen",
       "source": "./plugins/matlab-simulink-codegen",
       "description": "Builds Simulink models from generated MATLAB code (no local Simulink available), with a non-deliverable screenshot/verification helper."
+    },
+    {
+      "name": "db-diagrams",
+      "source": "./plugins/db-diagrams",
+      "description": "Database diagrams as editable draw.io files: EER Chen notation and relational schema."
     }
   ]
 }

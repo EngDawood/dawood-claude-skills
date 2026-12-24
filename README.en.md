@@ -16,6 +16,7 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 | steal-the-code | steal-the-code | Legacy name of find-oss-alternative (the source repo says it is no longer the maintained entry point). Its skill is copied automatically. |
 | self-learning-skills | session-to-skill | Turns the lessons of a chat into a new skill or an update to an existing one. Its skill is copied automatically from the source repo. |
 | wokwi-arduino-project | wokwi-arduino-project | Builds a Wokwi simulation, the Arduino sketch and the physical wiring guide from one pin map, so all three always match. |
+| db-diagrams | eer-chen-drawio, relational-schema-drawio | Database diagrams as editable draw.io files: EER Chen notation and relational schema. |
 
 ## Install
 
@@ -29,6 +30,7 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 /plugin install steal-the-code@dawood-skills
 /plugin install self-learning-skills@dawood-skills
 /plugin install wokwi-arduino-project@dawood-skills
+/plugin install db-diagrams@dawood-skills
 ```
 
 ## arabic-docx-pptx sync
