@@ -1,7 +1,7 @@
 // Stand-in service with accounts, so the tests of core/ do not depend on the real one.
 import { z } from "zod";
 import { callService, UpstreamError } from "../src/core/errors.ts";
-import { type Connector, defineTool } from "../src/core/service.ts";
+import { type Connector, defineTool, type Landing } from "../src/core/service.ts";
 
 const ask = async (secret: string, path: string) =>
   (await callService(`https://service.test${path}`, { headers: { authorization: secret } })).json() as Promise<any>;
@@ -35,3 +35,4 @@ export const tools = [
 ];
 
 export const instructions = "Test service.";
+export const landing: Landing = { headline: "Fast & <safe>", text: "Test.", showTools: true };

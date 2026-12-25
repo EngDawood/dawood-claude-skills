@@ -52,7 +52,7 @@ function shell() {
     onclick: () => menu.setAttribute("aria-expanded", String(side.classList.toggle("open"))) }, icon("menu"));
   nav = h("nav", { "aria-label": "Pages", onclick: () => { side.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } },
     pages.map(([p, [label]]) => h("a", { href: `#/${p}`, "data-page": p }, icon(p), label)));
-  side.append(h("div", { className: "brand" }, h("img", { src: "/icon.svg", alt: "", width: 24, height: 24 }), meta.title), nav,
+  side.append(h("div", { className: "brand" }, h("img", { src: "icon.svg", alt: "", width: 24, height: 24 }), meta.title), nav,
     h("div", { className: "sidebar-foot" },
       h("button", { type: "button", onclick: toggleTheme }, icon("theme"), "Light / dark"),
       h("button", { type: "button", onclick: async () => { await api("/auth/logout", "POST").catch((e) => toast(e.message, "err")); start(); } }, icon("logout"), "Log out")));

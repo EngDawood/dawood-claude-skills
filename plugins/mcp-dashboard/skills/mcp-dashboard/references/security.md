@@ -11,7 +11,7 @@ The template covers these; `npm run check` proves most of them. Check the ones y
 | The session cookie is `__Host-`, `HttpOnly`, `Secure`, `SameSite=Strict`, and changes need the same origin | `core/auth.ts` |
 | Codes are limited per address, per visitor and in total | `startLogin` in `core/store.ts` |
 | `ADMIN_TOKEN` never works in a URL | `authenticate` |
-| Only the page's own scripts run, and no site can frame it | `app/_headers` |
+| Only the page's own scripts run, and no site can frame it | `public/_headers` |
 
 Check by hand:
 
