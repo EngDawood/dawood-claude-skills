@@ -1,6 +1,6 @@
 # Writing the service
 
-`src/service/index.ts` exports three things, and `src/core/service.ts` holds their types: `connector`, `tools`, `instructions`. The shipped example (GitHub, or DNS for a project without accounts) shows each part in use.
+`src/service/index.ts` exports four things, and `src/core/service.ts` holds their types: `connector`, `tools`, `instructions`, `landing`. The shipped example (GitHub, or DNS for a project without accounts) shows each part in use.
 
 ## Connector
 
@@ -28,6 +28,12 @@ One `defineTool` per action a user would name. Use `callService` for requests: i
 - Throw `HttpError` for wrong arguments: the message goes to the model, and it is not counted as usage.
 
 `accounts_list` exists already, and `account` is added to every tool's arguments; the credentials that arrive in `run` are those of the chosen account.
+
+## Home page
+
+`landing` is what the public page at `/` says. Write the headline as what people get, in the words they would use, and the text as what the server does and for whom. Promise only what the tools do. The page adds the login buttons that are set up, the tools and the first steps by itself.
+
+It is public: for a private server set `showTools: false` and keep the text free of details that should stay private.
 
 ## Tests
 

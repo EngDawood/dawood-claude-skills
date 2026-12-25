@@ -1,3 +1,4 @@
+// /            the public home page, with the login buttons
 // /app/        the dashboard: static files in public/app/, served before this code runs
 // /auth, /api  its login and its data
 // /mcp         the MCP server
@@ -5,6 +6,7 @@
 import { handleApi } from "./core/api.ts";
 import { authenticate, handleAuth, isManager } from "./core/auth.ts";
 import { errorMessage, HttpError } from "./core/errors.ts";
+import { landingPage } from "./core/landing.ts";
 import { handleHttpTool, handleMcp } from "./core/tools.ts";
 import type { Env } from "./env.ts";
 
@@ -13,7 +15,7 @@ export { Store } from "./core/store.ts";
 async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const path = new URL(req.url).pathname.replace(/\/$/, "") || "/";
 
-  if (path === "/") return Response.redirect(new URL("/app/", req.url).href, 302);
+  if (path === "/" && (req.method === "GET" || req.method === "HEAD")) return landingPage(req, env);
   if (path.startsWith("/auth/")) return handleAuth(req, env, ctx, path);
   if (path.startsWith("/api/")) {
     if (!(await isManager(req, env))) throw new HttpError("unauthorized", 401);

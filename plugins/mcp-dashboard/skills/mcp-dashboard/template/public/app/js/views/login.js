@@ -46,6 +46,7 @@ export function login(session, done) {
   const page = h("div", { className: "login" }, h("div", { className: "login-card" }, h("img", { src: "icon.svg", alt: "", width: 40, height: 40 }),
     session.problems.length > 0 && h("div", { className: "alert" }, h("div", {}, h("strong", {}, "This worker is not fully set up"), h("ul", {}, session.problems.map((p) => h("li", {}, p))))),
     box));
-  queueMicrotask(() => (session.emailLogin ? byEmail() : byToken()));
+  const wantsToken = new URLSearchParams(location.search).get("login") === "token"; // from the home page
+  queueMicrotask(() => (session.emailLogin && !wantsToken ? byEmail() : byToken()));
   return page;
 }

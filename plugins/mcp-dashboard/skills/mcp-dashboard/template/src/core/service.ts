@@ -4,6 +4,16 @@ import type { Env } from "../env.ts";
 
 export type Credentials = Record<string, string>;
 
+/** What the public home page says. */
+export interface Landing {
+  /** What people get from this server, in a few words. */
+  headline: string;
+  /** One or two sentences: what it does and for whom. */
+  text: string;
+  /** Lists the tools by title. Anyone can read the page, so leave it off for a private server. */
+  showTools: boolean;
+}
+
 /** One input of the "connect account" form. */
 export interface Field {
   name: string;

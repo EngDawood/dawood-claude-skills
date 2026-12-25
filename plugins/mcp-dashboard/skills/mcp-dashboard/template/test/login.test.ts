@@ -84,10 +84,28 @@ describe("login by email", () => {
   });
 });
 
-test("the home page leads to the dashboard", async () => {
-  const w = await start();
-  const res = await w.request("GET", "/", undefined, BROWSER);
-  expect([res.status, res.headers.get("location")]).toEqual([302, `${ORIGIN}/app/`]);
+describe("home page", () => {
+  test("offers both logins, and the dashboard once logged in", async () => {
+    const w = await start();
+    const home = await w.request("GET", "/", undefined, BROWSER);
+    expect(home.status).toBe(200);
+    expect(home.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
+    expect(home.text).toContain('href="/app/">Log in with email<');
+    expect(home.text).toContain('href="/app/?login=token">Log in with admin token<');
+    expect(home.text).toContain("<h1>Fast &amp; &lt;safe&gt;</h1>");
+    expect(home.text).toContain("<h3>Who</h3>");
+    const cookie = cookieOf(await w.request("POST", "/auth/token", { token: ADMIN }, BROWSER));
+    const inside = (await w.request("GET", "/", undefined, { ...BROWSER, cookie })).text;
+    expect(inside).toContain("Open dashboard");
+    expect(inside).not.toContain("Log in with");
+  });
+
+  test("offers only what is set up, and hides the tools when told to", async () => {
+    const w = await start({ build: "no-accounts", bindings: { ADMIN_EMAILS: "" } });
+    const { text } = await w.request("GET", "/", undefined, BROWSER);
+    expect(text).not.toContain("Log in with email");
+    expect(text).not.toContain("What it can do");
+  });
 });
 
 describe("login by token", () => {
