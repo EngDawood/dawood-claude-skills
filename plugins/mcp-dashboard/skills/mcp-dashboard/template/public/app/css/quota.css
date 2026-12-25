@@ -1,0 +1,8 @@
+.quota { display: grid; gap: 16px; }
+meter { display: block; width: 100%; height: 8px; margin-top: 6px; border: 0; border-radius: 99px; background: var(--raised); appearance: none; overflow: hidden; }
+meter::-webkit-meter-inner-element { display: block; height: 8px; }
+meter::-webkit-meter-bar { height: 8px; border: 0; border-radius: 99px; background: var(--raised); }
+meter::-webkit-meter-optimum-value { background: var(--series-ok); }
+meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value { background: var(--series-failed); }
+meter:-moz-meter-optimum::-moz-meter-bar { background: var(--series-ok); }
+meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--series-failed); }

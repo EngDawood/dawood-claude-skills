@@ -1,32 +1,23 @@
-// /            the public home page, with the login buttons
-// /app/        the dashboard: static files in public/app/, served before this code runs
-// /auth, /api  its login and its data
-// /mcp         the MCP server
-// /v1/tools    the same tools over plain HTTP
-import { handleApi } from "./core/api.ts";
-import { authenticate, handleAuth, isManager } from "./core/auth.ts";
+// Entry point: finds the route, checks who is calling, turns errors into answers.
 import { errorMessage, HttpError } from "./core/errors.ts";
-import { landingPage } from "./core/landing.ts";
-import { handleHttpTool, handleMcp } from "./core/tools.ts";
+import { findRoute } from "./core/router.ts";
+import { isManager, sameOrigin } from "./core/session.ts";
 import type { Env } from "./env.ts";
+import { routes } from "./routes/index.ts";
 
-export { Store } from "./core/store.ts";
+export { Store } from "./store/index.ts";
 
 async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const path = new URL(req.url).pathname.replace(/\/$/, "") || "/";
-
-  if (path === "/" && (req.method === "GET" || req.method === "HEAD")) return landingPage(req, env);
-  if (path.startsWith("/auth/")) return handleAuth(req, env, ctx, path);
-  if (path.startsWith("/api/")) {
-    if (!(await isManager(req, env))) throw new HttpError("unauthorized", 401);
-    return handleApi(req, env, path);
+  // Checked here, before looking for the route, so that no route can forget it.
+  if (path.startsWith("/api/") && !(await isManager(req, env))) throw new HttpError("unauthorized", 401);
+  if (path.startsWith("/auth/") && req.method !== "GET" && !sameOrigin(req)) {
+    throw new HttpError("cross-origin request refused", 403);
   }
-  if (path === "/mcp" || path.startsWith("/v1/tools")) {
-    const caller = await authenticate(req, env, path === "/mcp");
-    if (!caller) throw new HttpError("unauthorized: send an API key from the dashboard as Authorization: Bearer <key>", 401);
-    return path === "/mcp" ? handleMcp(req, env, ctx, caller) : handleHttpTool(req, env, ctx, caller, path);
-  }
-  throw new HttpError("not found", 404);
+  const route = findRoute(routes, req.method === "HEAD" ? "GET" : req.method, path);
+  if (!route) throw new HttpError("not found", 404);
+  const body = async () => (await req.json<Record<string, unknown>>().catch(() => null)) ?? {};
+  return route.handler({ req, env, ctx, params: route.params, body });
 }
 
 export default {
@@ -36,10 +27,8 @@ export default {
     } catch (e) {
       const status = e instanceof HttpError ? e.status : 502;
       if (status >= 500) console.error(e);
-      return Response.json({ error: errorMessage(e) }, {
-        status,
-        headers: { "cache-control": "no-store", ...(status === 401 ? { "www-authenticate": "Bearer" } : {}) },
-      });
+      const headers = { "cache-control": "no-store", ...(status === 401 && { "www-authenticate": "Bearer" }) };
+      return Response.json({ error: errorMessage(e) }, { status, headers });
     }
   },
 } satisfies ExportedHandler<Env>;

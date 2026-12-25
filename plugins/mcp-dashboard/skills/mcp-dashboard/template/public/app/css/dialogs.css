@@ -1,0 +1,15 @@
+/* Dialogs and messages. */
+dialog { width: min(540px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px 0 20px; }
+dialog h2 { font-size: 16px; overflow-wrap: anywhere; }
+.dialog-body { display: grid; gap: 16px; padding: 12px 20px 20px; }
+.dialog-body > * { min-width: 0; }
+dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--border); }
+#toasts { position: fixed; inset: auto 20px 20px auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; display: grid; gap: 8px; max-width: min(400px, calc(100vw - 40px)); }
+.toast { padding: 10px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow); overflow-wrap: anywhere; }
+.toast.err { background: #c0262c; color: #fff; }
+
+@media (max-width: 760px) {
+  #toasts { left: 20px; width: auto; }
+}

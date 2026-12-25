@@ -1,6 +1,6 @@
 # Writing the service
 
-`src/service/index.ts` exports four things, and `src/core/service.ts` holds their types: `connector`, `tools`, `instructions`, `landing`. The shipped example (GitHub, or DNS for a project without accounts) shows each part in use.
+`src/service/index.ts` exports four things, with their types in `connector.ts`, `tool.ts` and `landing.ts` of `src/core/`: `connector`, `tools`, `instructions`, `landing`. The shipped example (GitHub, or DNS for a project without accounts) shows each part in use.
 
 ## Connector
 
@@ -19,15 +19,16 @@ Credentials that expire and rotate (OAuth refresh tokens): refresh inside the ca
 
 ## Tools
 
-One `defineTool` per action a user would name. Use `callService` for requests: it adds a timeout and throws the `UpstreamError` that `rejected` reads.
+One `defineTool`, in a file of its own, per action a user would name. Use `callService` for requests: it adds a timeout and throws the `UpstreamError` that `rejected` reads.
 
 - `access`: `"write"` for everything that changes something at the service, even if it can be undone. A read-only key is only as safe as this label.
+- `account: false` for a tool that needs no account, such as a lookup of public data. It gets no `account` argument and no credentials. Together with `access: "read"`, this lets the owner make the tool **public**: usable without an API key, through a switch on the Tools page. In a service without accounts every read tool can be made public, including one that uses the owner's own fixed key, so say in the hand-over which tools cost money or quota.
 - `destructive: true` when it cannot be undone; clients then ask first.
 - `description` is what the model chooses by: what it does, what comes back, when to use another tool. Say who sees the result of a write.
 - Return the few fields a model needs instead of the raw answer, and offer `limit` or a cursor for lists.
 - Throw `HttpError` for wrong arguments: the message goes to the model, and it is not counted as usage.
 
-`accounts_list` exists already, and `account` is added to every tool's arguments; the credentials that arrive in `run` are those of the chosen account.
+`accounts_list` exists already, and `account` is added to the arguments of every tool that uses one; the credentials that arrive in `run` are those of the chosen account.
 
 ## Home page
 
@@ -37,6 +38,6 @@ It is public: for a private server set `showTools: false` and keep the text free
 
 ## Tests
 
-`startWorker({ build: "real" })` runs the bundled worker with your service. `state.upstream` answers its outgoing requests, so nothing reaches the network. Test each tool's request and result, a credential the service rejects, and an outage.
+`startWorker({ build: "real" })` runs the bundled worker with your service. `state.upstream` answers its outgoing requests, so nothing reaches the network. Test the writes and a credential the service rejects; [code-rules.md](code-rules.md) says what else is worth it.
 
-New variables and bindings go in `src/env.ts` and `wrangler.jsonc`, and into the `bindings` of `test/worker.ts`.
+New variables and bindings go in `src/env.ts` and `wrangler.jsonc`, and into `DEFAULTS` in `test/harness/worker.ts`.

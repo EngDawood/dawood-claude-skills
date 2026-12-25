@@ -1,0 +1,5 @@
+.login { display: grid; place-items: center; min-height: 100dvh; padding: 24px; }
+.login-card { display: grid; gap: 20px; width: 100%; max-width: 380px; }
+.login-card > div:last-child { display: grid; gap: 8px; }
+.login form { display: grid; gap: 14px; margin-top: 16px; }
+.otp { font-family: var(--mono); letter-spacing: .2em; }

@@ -9,6 +9,6 @@ export default function setup() {
       stdio: "pipe", // on failure the error shows what Wrangler said
     });
   build("real");
-  build("accounts", "--alias", "#service:./test/fake-accounts.ts");
-  build("no-accounts", "--alias", "#service:./test/fake-no-accounts.ts");
+  build("accounts", "--alias", "#service:./test/fakes/accounts.ts");
+  build("no-accounts", "--alias", "#service:./test/fakes/no-accounts.ts");
 }

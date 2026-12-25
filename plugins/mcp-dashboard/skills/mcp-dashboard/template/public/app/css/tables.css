@@ -1,0 +1,20 @@
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 0 16px 10px 0; color: var(--muted); font-size: 12.5px; font-weight: 500; text-align: start; white-space: nowrap; }
+td { padding: 12px 16px 12px 0; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+th:last-child, td:last-child { padding-right: 0; }
+th.num, td.num { text-align: end; font-variant-numeric: tabular-nums; }
+th.num:not(:last-child), td.num:not(:last-child) { padding-right: 28px; }
+
+@media (max-width: 760px) {
+  /* Wide tables become one block per row, each value beside its column's name. */
+  .stacks thead { display: none; }
+  .stacks tr { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--border); }
+  .stacks tr:first-child { border-top: 0; padding-top: 0; }
+  .stacks td { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0; border: 0; text-align: end; }
+  .stacks td.num:not(:last-child) { padding-right: 0; }
+  .stacks td::before { content: attr(data-label); flex: none; color: var(--muted); font-size: 12.5px; }
+  .stacks td:first-child { display: block; text-align: start; }
+  .stacks td:first-child::before, .stacks td[data-label=""]::before { content: none; }
+  .stacks td .row { justify-content: flex-end; }
+}

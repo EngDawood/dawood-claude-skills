@@ -1,24 +1,15 @@
 // EXAMPLE: GitHub accounts, connected with a personal access token.
-import { callService, errorMessage, HttpError, UpstreamError } from "../core/errors.ts";
-import type { Connector, Credentials } from "../core/service.ts";
-
-export async function github(credentials: Credentials, path: string, init: RequestInit = {}): Promise<any> {
-  const res = await callService(`https://api.github.com${path}`, {
-    ...init,
-    headers: {
-      authorization: `Bearer ${credentials.token}`,
-      accept: "application/vnd.github+json",
-      "user-agent": "mcp-worker",
-    },
-  });
-  return res.json();
-}
+import type { Connector } from "../core/connector.ts";
+import { errorMessage, HttpError, UpstreamError } from "../core/errors.ts";
+import { github } from "./github.ts";
 
 const REJECTED = "GitHub rejected this token. Create a new one and replace it.";
 
 export const connector: Connector = {
   noun: "GitHub account",
-  help: "On GitHub, open Settings > Developer settings > Personal access tokens > Fine-grained tokens, create a token for the repositories you want to use, and paste it here.",
+  help:
+    "On GitHub, open Settings > Developer settings > Personal access tokens > Fine-grained tokens, " +
+    "create a token for the repositories you want to use, and paste it here.",
   fields: [{ name: "token", label: "Personal access token", placeholder: "github_pat_…" }],
 
   normalize({ token }) {
@@ -26,9 +17,9 @@ export const connector: Connector = {
     return { token };
   },
 
-  async check(credentials) {
+  async check({ token }) {
     try {
-      const user = await github(credentials, "/user");
+      const user = await github(token, "/user");
       return { status: "ok", identity: String(user.id), label: user.login };
     } catch (e) {
       if (connector.rejected(e)) return { status: "failed", error: REJECTED };
@@ -38,11 +29,11 @@ export const connector: Connector = {
 
   rejected: (e) => (e instanceof UpstreamError && e.status === 401 ? REJECTED : undefined),
 
-  async quota(credentials) {
-    const { resources } = await github(credentials, "/rate_limit");
-    return [
-      ["API requests this hour", resources.core] as const,
-      ["Searches this minute", resources.search] as const,
-    ].map(([label, r]) => ({ label, used: r.used, limit: r.limit, resetsAt: new Date(r.reset * 1000).toISOString() }));
+  async quota({ token }) {
+    const { core, search } = (await github(token, "/rate_limit")).resources;
+    const show = (label: string, r: { used: number; limit: number; reset: number }) => {
+      return { label, used: r.used, limit: r.limit, resetsAt: new Date(r.reset * 1000).toISOString() };
+    };
+    return [show("API requests this hour", core), show("Searches this minute", search)];
   },
 };

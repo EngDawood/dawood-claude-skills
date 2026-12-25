@@ -1,0 +1,7 @@
+/* The home page: shares colours, text and buttons with the dashboard. */
+@import url("css/tokens.css");
+@import url("css/base.css");
+@import url("css/shell.css");
+@import url("css/cards.css");
+@import url("css/buttons.css");
+@import url("css/home.css");

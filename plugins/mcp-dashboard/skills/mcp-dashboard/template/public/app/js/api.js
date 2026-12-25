@@ -2,7 +2,9 @@
 let loggedOut = () => {};
 
 /** What to do when the session has ended. */
-export const onLoggedOut = (run) => { loggedOut = run; };
+export const onLoggedOut = (run) => {
+  loggedOut = run;
+};
 
 export async function api(path, method = "GET", body) {
   const res = await fetch(path, {

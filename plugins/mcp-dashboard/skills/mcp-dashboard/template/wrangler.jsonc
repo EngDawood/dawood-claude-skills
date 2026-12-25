@@ -9,6 +9,8 @@
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
   "send_email": [{ "name": "EMAIL" }],
+  // Calls of public tools per visitor, per minute. The id must be unique in the Cloudflare account.
+  "ratelimits": [{ "name": "PUBLIC_LIMIT", "namespace_id": "__LIMIT_ID__", "simple": { "limit": 30, "period": 60 } }],
   "observability": { "enabled": true },
   "vars": {
     // Who can log in, comma separated. Each of them sees and changes everything.
