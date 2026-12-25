@@ -58,7 +58,7 @@
     {
       "name": "mcp-dashboard",
       "source": "./plugins/mcp-dashboard",
-      "description": "Builds a Cloudflare Worker MCP server with a dashboard: login by emailed code, API keys, several connected accounts, and usage per key, account and tool."
+      "description": "Builds a Cloudflare Worker MCP server with a dashboard: login by emailed code, API keys, several connected accounts, public tools, and usage per key, account and tool."
     }
   ]
 }

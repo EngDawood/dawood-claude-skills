@@ -1,0 +1,19 @@
+/* Cards and what fills them when there is nothing, or a problem, to show. */
+.card { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.card-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; }
+.card-head > div:first-child { flex: 1 1 180px; }
+.empty { display: grid; justify-items: center; gap: 8px; padding: 36px 16px; text-align: center; color: var(--muted); }
+.empty strong { color: var(--text); }
+.empty .btn { margin-top: 8px; }
+.alert { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 18px; border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); border-radius: 12px; background: var(--bad-bg); }
+.alert ul { padding-inline-start: 18px; }
+.plain { list-style: none; padding: 0; display: grid; gap: 6px; }
+
+.badge { display: inline-block; vertical-align: middle; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 9px; border-radius: 99px; background: var(--raised); font-size: 12px; font-weight: 500; line-height: 20px; }
+.badge.good { background: var(--good-bg); color: var(--good); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+
+@media (max-width: 760px) {
+  .card { padding: 16px; }
+}

@@ -1,0 +1,27 @@
+/* The menu, the top bar of a phone, and the head of each page. */
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100dvh; }
+.sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; padding: 16px 12px; border-inline-end: 1px solid var(--border); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px; font-weight: 600; }
+.brand img, .login-card img { border-radius: 6px; box-shadow: 0 0 0 1px var(--border); }
+.sidebar nav { display: grid; gap: 2px; }
+.sidebar nav a, .sidebar-foot button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+.sidebar nav a:hover, .sidebar-foot button:hover { background: var(--hover); color: var(--text); }
+.sidebar nav a[aria-current] { background: var(--raised); color: var(--text); font-weight: 500; }
+.sidebar-foot { margin-top: auto; display: grid; gap: 2px; }
+.topbar { display: none; }
+main { display: grid; gap: 20px; align-content: start; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 1120px; margin: 0 auto; padding: 32px; }
+.page-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
+.page-head > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.back { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--text); }
+.back .icon { width: 16px; height: 16px; }
+
+@media (max-width: 760px) {
+  .shell { display: block; }
+  .topbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px; border-bottom: 1px solid var(--border); background: var(--surface); font-weight: 600; }
+  .sidebar { position: fixed; inset: 56px 0 0; z-index: 2; height: auto; border: 0; visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; }
+  .sidebar.open { visibility: visible; opacity: 1; }
+  .sidebar .brand { display: none; }
+  .sidebar nav a, .sidebar-foot button { min-height: 44px; }
+  main { padding: 20px 16px 40px; }
+}

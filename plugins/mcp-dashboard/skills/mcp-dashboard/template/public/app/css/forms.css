@@ -1,0 +1,16 @@
+.field { display: grid; gap: 6px; align-content: start; }
+.field label, legend { padding: 0; font-weight: 500; }
+input:not([type="checkbox"]), select { width: 100%; min-width: 0; height: 38px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+input.mono { font-family: var(--mono); font-size: 13px; }
+input::placeholder { color: var(--muted); opacity: .8; }
+input:focus-visible, select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+fieldset { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.form-error { padding: 10px 12px; border-radius: 8px; background: var(--bad-bg); color: var(--bad); overflow-wrap: anywhere; }
+.danger-zone { padding-top: 16px; border-top: 1px solid var(--border); }
+
+@media (max-width: 760px) {
+  input:not([type="checkbox"]), select { font-size: 16px; height: 42px; } /* 16px keeps iOS from zooming in */
+}

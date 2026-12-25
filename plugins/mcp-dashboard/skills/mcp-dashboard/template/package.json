@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "wrangler dev",
+    "size": "node scripts/check-size.mjs",
     "typecheck": "tsc",
     "test": "vitest run",
     "build": "wrangler deploy --dry-run --outdir dist/build",
-    "check": "npm run typecheck && npm test && npm run build",
+    "check": "npm run size && npm run typecheck && npm test && npm run build",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
