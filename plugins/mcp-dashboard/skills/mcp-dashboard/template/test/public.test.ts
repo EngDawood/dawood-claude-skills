@@ -1,8 +1,6 @@
-// Tools without an API key, and the public home page.
+// Tools without an API key.
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { BROWSER } from "./harness/client.ts";
-import { loginByToken } from "./harness/login.ts";
-import { ADMIN, startWorker, type TestWorker } from "./harness/worker.ts";
+import { startWorker, type TestWorker } from "./harness/worker.ts";
 
 let w: TestWorker;
 beforeEach(async () => {
@@ -39,15 +37,4 @@ test("a visitor gets only so many calls", async () => {
   const batch = [{ jsonrpc: "2.0", id: 1, method: "tools/list" }];
   const headers = { authorization: "", "cf-connecting-ip": "3", accept: "application/json, text/event-stream" };
   expect((await w.request("POST", "/mcp", batch, headers)).status).toBe(400);
-});
-
-test("the home page offers both logins, or the dashboard once logged in", async () => {
-  await open("seen");
-  const { text } = await w.request("GET", "/", undefined, BROWSER);
-  for (const part of ["Log in with email", "Log in with admin token", "<h1>Fast &amp; &lt;safe&gt;</h1>", ">Public<"]) {
-    expect(text).toContain(part);
-  }
-  const inside = await w.request("GET", "/", undefined, await loginByToken(w, ADMIN));
-  expect(inside.text).toContain("Open dashboard");
-  expect(inside.text).not.toContain("Log in with");
 });

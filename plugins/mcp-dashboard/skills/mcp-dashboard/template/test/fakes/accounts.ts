@@ -28,4 +28,9 @@ export const connector: Connector = {
 };
 
 export const instructions = "Test service.";
-export const landing: Landing = { headline: "Fast & <safe>", text: "Test.", showTools: true };
+export const landing: Landing = {
+  headline: "Fast & <safe>",
+  text: "Test.",
+  showTools: true,
+  loop: { label: "Seen by", items: [{ name: "A<b>" }, { name: "Acme", logo: "/app/icon.svg" }] },
+};

@@ -14,4 +14,9 @@ export const tools = [
   }),
 ];
 export const instructions = "Test service.";
-export const landing: Landing = { headline: "Test", text: "Test.", showTools: false };
+export const landing: Landing = {
+  headline: "Test",
+  text: "Test.",
+  showTools: false,
+  loop: { label: "", items: [] },
+};

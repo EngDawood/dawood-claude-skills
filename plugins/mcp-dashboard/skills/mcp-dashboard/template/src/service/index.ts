@@ -15,4 +15,8 @@ export const landing: Landing = {
     "Let Claude and other MCP clients list repositories and open issues for you, " +
     "with keys that reach only the accounts you choose.",
   showTools: true,
+  loop: {
+    label: "Works with",
+    items: ["Claude", "Claude Code", "Cursor", "VS Code", "Your own scripts"].map((name) => ({ name })),
+  },
 };

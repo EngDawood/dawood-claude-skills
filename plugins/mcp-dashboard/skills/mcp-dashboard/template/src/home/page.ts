@@ -3,6 +3,7 @@ import { landing } from "#service";
 import { config } from "../config.ts";
 import { esc } from "./html.ts";
 import { loginButtons } from "./login-buttons.ts";
+import { loopBand } from "./loop.ts";
 import { connectCard, startSteps, toolList } from "./sections.ts";
 
 export interface HomeState {
@@ -39,6 +40,7 @@ export const homePage = (state: HomeState) => `<!doctype html>
     </div>
     ${connectCard(state)}
   </section>
+  ${loopBand()}
   ${landing.showTools ? toolList(state) : ""}
   ${startSteps()}
 </main>

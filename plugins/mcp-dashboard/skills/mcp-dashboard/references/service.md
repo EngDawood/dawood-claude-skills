@@ -34,6 +34,8 @@ One `defineTool`, in a file of its own, per action a user would name. Use `callS
 
 `landing` is what the public page at `/` says. Write the headline as what people get, in the words they would use, and the text as what the server does and for whom. Promise only what the tools do. The page adds the login buttons that are set up, the tools and the first steps by itself.
 
+`landing.loop` is the band that passes by without end under the headline. Fill it with five or more real things that show at a glance what the server is about: the sites or sources it reads, the kinds of things it can look up, or, failing that, the clients it works with. Give every item its logo or none (`logo`, a file in `public/app/logos/`; logos of one colour that reads on light and dark work best). Name customers or partners only when the user confirms they are.
+
 It is public: for a private server set `showTools: false` and keep the text free of details that should stay private.
 
 ## Tests

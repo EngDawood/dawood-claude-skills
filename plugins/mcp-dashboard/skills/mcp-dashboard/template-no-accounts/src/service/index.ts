@@ -13,4 +13,8 @@ export const landing: Landing = {
   headline: "DNS answers for your AI tools",
   text: "Look up the public DNS records of any host name from Claude and other MCP clients.",
   showTools: true,
+  loop: {
+    label: "Works with",
+    items: ["Claude", "Claude Code", "Cursor", "VS Code", "Your own scripts"].map((name) => ({ name })),
+  },
 };
