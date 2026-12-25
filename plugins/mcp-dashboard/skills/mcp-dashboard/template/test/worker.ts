@@ -66,6 +66,7 @@ export async function startWorker({ build = "accounts", bindings, persist }: Opt
   const request = async (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) => {
     const res = await mf.dispatchFetch(ORIGIN + path, {
       method,
+      redirect: "manual",
       headers: { authorization: `Bearer ${ADMIN}`, "content-type": "application/json", ...headers },
       body: body === undefined ? undefined : JSON.stringify(body),
     });

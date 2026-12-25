@@ -4,7 +4,7 @@ An MCP server on Cloudflare Workers, with a dashboard for its API keys, accounts
 
 | Path | What it is |
 |---|---|
-| `/` | The dashboard. Log in with a code sent by email, or with `ADMIN_TOKEN`. |
+| `/app/` | The dashboard; `/` leads there. Log in with a code sent by email, or with `ADMIN_TOKEN`. |
 | `/mcp` | The MCP server (Streamable HTTP). Send an API key as `Authorization: Bearer <key>`, or as `?token=<key>` for clients that only take a URL. |
 | `/v1/tools` | The same tools over plain HTTP: `GET` lists them, `POST /v1/tools/<name>` runs one. |
 
@@ -16,7 +16,7 @@ cp .dev.vars.example .dev.vars
 npm run dev
 ```
 
-Log in with the `ADMIN_TOKEN` from `.dev.vars`. Email codes are not sent locally: Wrangler saves the email and prints the path of the file.
+Open `/app/` and log in with the `ADMIN_TOKEN` from `.dev.vars`. Email codes are not sent locally: Wrangler saves the email and prints the path of the file.
 
 `npm run check` runs the type check, the tests and a build. The tests use no network.
 
@@ -31,7 +31,7 @@ Log in with the `ADMIN_TOKEN` from `.dev.vars`. Email codes are not sent locally
 
 - `src/service/`: what this server does, its tools and how its accounts connect.
 - `src/core/`: login, API keys, accounts, usage, storage. The same for every service.
-- `src/app/`: the dashboard, plain JavaScript modules without a build step. Everything in it is public.
+- `public/app/`: the dashboard, plain JavaScript modules without a build step. Everything in it is public.
 - `src/config.ts`: names and the API key prefix.
 
 Everyone in `ADMIN_EMAILS` sees and changes everything; there are no separate users. All data is in one SQLite Durable Object. Credentials and API keys are encrypted in it, and usage is kept for 90 days.

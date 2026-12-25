@@ -22,4 +22,4 @@ An address on a domain that agentic-inbox receives works like any other: put it 
 ## Another way to log in
 
 - **Another mail provider** (Resend, for example): change only `sendCode` in `src/core/auth.ts` and `emailLoginReady`, and keep the key as a secret.
-- **Cloudflare Access in front**: protect `/`, `/api/*` and `/auth/*` only. MCP clients cannot pass its login page, so `/mcp` and `/v1/*` stay outside it, guarded by their API keys.
+- **Cloudflare Access in front**: protect `/app/*`, `/api/*` and `/auth/*` only. MCP clients cannot pass its login page, so `/mcp` and `/v1/*` stay outside it, guarded by their API keys.

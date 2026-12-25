@@ -1,4 +1,4 @@
-// /            the dashboard: static files in app/, served before this code runs
+// /app/        the dashboard: static files in public/app/, served before this code runs
 // /auth, /api  its login and its data
 // /mcp         the MCP server
 // /v1/tools    the same tools over plain HTTP
@@ -13,6 +13,7 @@ export { Store } from "./core/store.ts";
 async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const path = new URL(req.url).pathname.replace(/\/$/, "") || "/";
 
+  if (path === "/") return Response.redirect(new URL("/app/", req.url).href, 302);
   if (path.startsWith("/auth/")) return handleAuth(req, env, ctx, path);
   if (path.startsWith("/api/")) {
     if (!(await isManager(req, env))) throw new HttpError("unauthorized", 401);

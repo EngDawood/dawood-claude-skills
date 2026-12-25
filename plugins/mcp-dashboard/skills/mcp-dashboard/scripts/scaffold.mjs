@@ -51,7 +51,7 @@ renameSync(join(dir, "gitignore"), join(dir, ".gitignore"));
 renameSync(join(dir, "dev.vars.example"), join(dir, ".dev.vars.example"));
 
 const values = { __NAME__: o.name, __TITLE__: title, __PREFIX__: prefix, __EMAILS__: emails.join(", "), __FROM__: o.from ?? "" };
-for (const file of ["package.json", "wrangler.jsonc", "README.md", "src/config.ts", "src/app/index.html"]) {
+for (const file of ["package.json", "wrangler.jsonc", "README.md", "src/config.ts", "public/app/index.html"]) {
   const path = join(dir, file);
   writeFileSync(path, readFileSync(path, "utf8").replace(/__(NAME|TITLE|PREFIX|EMAILS|FROM)__/g, (m) => values[m]));
 }

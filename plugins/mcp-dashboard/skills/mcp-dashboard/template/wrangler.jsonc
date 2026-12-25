@@ -4,8 +4,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  // The dashboard, served at /. Every file in it is public; _headers holds its security headers.
-  "assets": { "directory": "./src/app" },
+  // public/app/ is the dashboard, served at /app/. Every file here is public; _headers holds its security headers.
+  "assets": { "directory": "./public" },
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
   "send_email": [{ "name": "EMAIL" }],

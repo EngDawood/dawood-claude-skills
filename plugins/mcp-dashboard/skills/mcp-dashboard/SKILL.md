@@ -11,7 +11,7 @@ A tested **template** supplies the whole dashboard. The work is the **service**:
 |---|---|
 | `src/service/` | Yours to write. Ships with an example to replace. |
 | `src/core/` | Login, keys, accounts, usage, encryption. Leave as is; its tests run against a stand-in service. |
-| `src/app/` | The dashboard. It draws forms, tools and limits from what the service declares, so it needs changes only for a new page. |
+| `public/app/` | The dashboard, served at `/app/`. It draws forms, tools and limits from what the service declares, so it needs changes only for a new page. |
 
 To add this to a worker that already exists, follow [references/existing-worker.md](references/existing-worker.md) instead of step 2.
 
@@ -44,7 +44,7 @@ Done when no example code is left (`grep -rn EXAMPLE src test` finds nothing), e
 
 ## 4. Look at it
 
-Run `npm run dev`, log in with the `ADMIN_TOKEN` of `.dev.vars`, and go through it in a real browser (Playwright, if there is no other): connect an account, create a key, call a tool with that key, open Usage. Take screenshots of every page at 1280 px and 390 px wide, light and dark, and look at each one. To change the look or add a page, read [references/design.md](references/design.md) first.
+Run `npm run dev`, open `/app/`, log in with the `ADMIN_TOKEN` of `.dev.vars`, and go through it in a real browser (Playwright, if there is no other): connect an account, create a key, call a tool with that key, open Usage. Take screenshots of every page at 1280 px and 390 px wide, light and dark, and look at each one. To change the look or add a page, read [references/design.md](references/design.md) first.
 
 Done when the browser console is free of errors, nothing scrolls sideways at 390 px, and the call shows up in Usage. Show the user the screenshots.
 

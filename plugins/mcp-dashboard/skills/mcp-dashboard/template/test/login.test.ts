@@ -84,6 +84,12 @@ describe("login by email", () => {
   });
 });
 
+test("the home page leads to the dashboard", async () => {
+  const w = await start();
+  const res = await w.request("GET", "/", undefined, BROWSER);
+  expect([res.status, res.headers.get("location")]).toEqual([302, `${ORIGIN}/app/`]);
+});
+
 describe("login by token", () => {
   test("works without email, and other devices can be logged out", async () => {
     const w = await start({ bindings: { ADMIN_EMAILS: "" } });
