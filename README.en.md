@@ -17,6 +17,7 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 | self-learning-skills | session-to-skill | Turns the lessons of a chat into a new skill or an update to an existing one. Its skill is copied automatically from the source repo. |
 | wokwi-arduino-project | wokwi-arduino-project | Builds a Wokwi simulation, the Arduino sketch and the physical wiring guide from one pin map, so all three always match. |
 | db-diagrams | eer-chen-drawio, relational-schema-drawio | Database diagrams as editable draw.io files: EER Chen notation and relational schema. |
+| mcp-dashboard | mcp-dashboard | A professional dashboard for a new MCP server or Cloudflare Worker: login by emailed code, API keys you create and edit, several connected accounts, and usage per key, account and tool. |
 
 ## Install
 
@@ -31,6 +32,7 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 /plugin install self-learning-skills@dawood-skills
 /plugin install wokwi-arduino-project@dawood-skills
 /plugin install db-diagrams@dawood-skills
+/plugin install mcp-dashboard@dawood-skills
 ```
 
 ## arabic-docx-pptx sync

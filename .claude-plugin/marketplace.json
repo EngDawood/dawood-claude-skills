@@ -54,6 +54,11 @@
       "name": "db-diagrams",
       "source": "./plugins/db-diagrams",
       "description": "Database diagrams as editable draw.io files: EER Chen notation and relational schema."
+    },
+    {
+      "name": "mcp-dashboard",
+      "source": "./plugins/mcp-dashboard",
+      "description": "Builds a Cloudflare Worker MCP server with a dashboard: login by emailed code, API keys, several connected accounts, and usage per key, account and tool."
     }
   ]
 }
