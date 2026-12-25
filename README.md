@@ -17,6 +17,7 @@ English: [README.en.md](README.en.md)
 | self-learning-skills | session-to-skill | يحوّل دروس المحادثة إلى مهارة جديدة أو تحديث لمهارة موجودة. تُنسخ مهارته تلقائياً من ريبو المصدر. |
 | wokwi-arduino-project | wokwi-arduino-project | بناء محاكاة Wokwi وكود Arduino ودليل توصيل العتاد الحقيقي من جدول منافذ واحد، فتتطابق الثلاثة دائماً. |
 | db-diagrams | eer-chen-drawio, relational-schema-drawio | رسم مخططات قواعد البيانات كملفات draw.io قابلة للتعديل: مخطط EER بترميز Chen والمخطط العلائقي. |
+| mcp-dashboard | mcp-dashboard | لوحة تحكم احترافية لأي خادم MCP أو Worker جديد على Cloudflare: دخول برمز على البريد، مفاتيح API تنشئها وتعدّلها، ربط عدة حسابات، واستخدام كل مفتاح وحساب وأداة. |
 
 ## التثبيت
 
@@ -31,6 +32,7 @@ English: [README.en.md](README.en.md)
 /plugin install self-learning-skills@dawood-skills
 /plugin install wokwi-arduino-project@dawood-skills
 /plugin install db-diagrams@dawood-skills
+/plugin install mcp-dashboard@dawood-skills
 ```
 
 ## مزامنة arabic-docx-pptx

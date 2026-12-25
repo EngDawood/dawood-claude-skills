@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "__NAME__",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // The dashboard, served at /. Every file in it is public; _headers holds its security headers.
+  "assets": { "directory": "./src/app" },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true },
+  "vars": {
+    // Who can log in, comma separated. Each of them sees and changes everything.
+    "ADMIN_EMAILS": "__EMAILS__",
+    // Sender of the login codes, on a domain enabled for Cloudflare Email Sending.
+    "LOGIN_FROM": "__FROM__"
+  }
+  // Secrets: ADMIN_TOKEN and ENCRYPTION_KEY, see README.md.
+}

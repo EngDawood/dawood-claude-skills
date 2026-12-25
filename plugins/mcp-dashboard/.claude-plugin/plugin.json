@@ -1,0 +1,11 @@
+{
+  "name": "mcp-dashboard",
+  "version": "0.1.0",
+  "description": "Build a Cloudflare Worker MCP server with a professional dashboard: login by emailed code, API keys you can create and edit, several connected accounts per key, and usage per key, account and tool. Starts from a tested template.",
+  "author": {
+    "name": "EngDawood",
+    "url": "https://engdawood.com"
+  },
+  "license": "MIT",
+  "homepage": "https://engdawood.com"
+}
