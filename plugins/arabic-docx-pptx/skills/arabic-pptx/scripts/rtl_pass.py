@@ -45,7 +45,7 @@ def q(ns, tag):
 AR = re.compile("[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]")
 LATIN = re.compile("[A-Za-z]")
 PRES_FORMS = re.compile("[ﭐ-﷿ﹰ-﻿]")
-BIDI_CTRL = re.compile("[‎‏‪-‮⁦-⁩]")
+BIDI_CTRL = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 LEAD_PUNCT = ".،؛:!؟…"  # . ، ؛ : ! ؟ …
 
 SLIDE = re.compile(r"^ppt/slides/[^/]+\.xml$")

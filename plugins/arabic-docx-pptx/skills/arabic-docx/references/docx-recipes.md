@@ -37,7 +37,7 @@ At the end the builder prints one summary line: `direction RTL|LTR; cover yes|no
 - Body: justified, line spacing 1.08, 0 before, 8 pt after; 10 pt before when it directly follows a table.
 - **Start alignment**: leave `w:jc` unset. In a right-to-left paragraph `jc="right"` means the line's end, the LEFT edge.
 - Headings: `#` centered; `##`+ centered when the text starts with المحور / الفصل / مراجع / المراجع / قائمة / ملخص / Chapter / References / Abstract, start-aligned otherwise; 10 pt before (6 for `###`+), 6 after, keep with next.
-- Multi-level heading number (`2.1`, `5.3.2` at the start of a right-to-left heading): put U+200F (RLM) on both sides of every dot, `2‏.‏1`, so the main number sits on the right.
+- Multi-level heading number (`2.1`, `5.3.2` at the start of a right-to-left heading): put U+200F (RLM) on both sides of every dot (`2`, RLM, `.`, RLM, `1`), so the main number sits on the right.
 - Caption line (`جدول (n): …`, `شكل (n)`, `Table n`, `Figure n`): bold, centered, 6 before, 4 after, keep with next.
 - `المصدر: …` / `Source: …` line: 14 pt, start-aligned, 4 before, 10 after.
 - References (paragraphs under a heading containing المراجع / مراجع / المصادر / References / Bibliography, longer than 40 characters): start-aligned, hanging indent 0.635 cm (`left_indent = Cm(0.635)`, `first_line_indent = Cm(-0.635)`), 6 after.

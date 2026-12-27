@@ -19,8 +19,8 @@ Word and LibreOffice reorder mixed Arabic and Latin text by their own rules. The
 - Arabic text goes in runs with `rightToLeft: true`. Latin, digits, signs and percentages go in separate runs without it. Split each paragraph with a token regex: an optional sign, then Latin letters or digits joined by `. , % + - _ '`, optionally continued by single-space-separated tokens.
 - Do not wrap signed numbers in LRE, PDF, LRI or LRM characters. Tested: `+7.04%` rendered as `(7.04%+)`. Separate non-rtl runs are the fix.
 - A table cell that starts with a sign or a Latin letter (`+2.10%`, `-0.92`, `stc`) gets an LTR paragraph. In an RTL paragraph it shows as `0.92+`.
-- Tickers and codes shaped like `7010.SR` display as `SR.7010` after Arabic text. Prefix the token with one LRM (`‎`) when it matches `^\d[\d.,]*\.[A-Za-z]`. This is the only place LRM is used.
-- Multi-level heading numbers (2.1, 5.3.2) in an RTL heading: put one RLM on each side of every dot (`2‏.‏1`), so the main number sits on the right.
+- Tickers and codes shaped like `7010.SR` display as `SR.7010` after Arabic text. Prefix the token with one LRM (U+200E) when it matches `^\d[\d.,]*\.[A-Za-z]`. This is the only place LRM is used.
+- Multi-level heading numbers (2.1, 5.3.2) in an RTL heading: put one RLM (U+200F) on each side of every dot (`2`, RLM, `.`, RLM, `1`), so the main number sits on the right.
 - Tables use `visuallyRightToLeft: true` and explicit column widths that sum to the text width (9026 DXA on A4 with 1-inch margins).
 - Captions: `الجدول (n)` above a table, `الشكل (n)` below a figure.
 
