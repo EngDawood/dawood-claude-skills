@@ -11,7 +11,8 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 | freelance-tools | project-analyzer, deliverable-check, check-latex | Analyzes a new project brief before work starts, checks delivery files (docx, pptx, xlsx, pdf, and LaTeX source) before sending and writes a clean copy, and checks a review or survey paper's IEEE / LaTeX format and review method, any topic (`/check-latex`). |
 | google-forms-script-generator | google-forms-script-generator | Turns survey questions into an Apps Script that builds the Google Form. |
 | user-docx | user-docx | Creates and edits Word files, including comments, tracked changes and Markdown to Word. |
-| arabic-docx-pptx | arabic-docx, english-docx, arabic-pptx | Arabic and English Word and Arabic right-to-left PowerPoint. Its skills are copied automatically from the source repo (see below). |
+| english-docx | english-docx | Plain English Word files from a Claude Doc or written directly; APA only when asked. |
+| arabic-docx-pptx | arabic-docx, arabic-pptx | Arabic Word and Arabic right-to-left PowerPoint. Its skills are copied automatically from the source repo (see below). |
 | find-oss-alternative | find-oss-alternative | Finds open-source alternatives to a product, tool or feature before building from scratch, with a Use / Borrow / Avoid / Build New recommendation. Its skill is copied automatically from the source repo. |
 | steal-the-code | steal-the-code | Legacy name of find-oss-alternative (the source repo says it is no longer the maintained entry point). Its skill is copied automatically. |
 | self-learning-skills | session-to-skill | Turns the lessons of a chat into a new skill or an update to an existing one. Its skill is copied automatically from the source repo. |
@@ -26,6 +27,7 @@ A plugin marketplace for my skills. Each plugin lives in its own folder under `p
 /plugin install freelance-tools@dawood-skills
 /plugin install google-forms-script-generator@dawood-skills
 /plugin install user-docx@dawood-skills
+/plugin install english-docx@dawood-skills
 /plugin install arabic-docx-pptx@dawood-skills
 /plugin install find-oss-alternative@dawood-skills
 /plugin install steal-the-code@dawood-skills

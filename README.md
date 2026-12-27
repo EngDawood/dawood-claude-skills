@@ -11,7 +11,8 @@ English: [README.en.md](README.en.md)
 | freelance-tools | project-analyzer, deliverable-check, check-latex | تحليل مطلوب المشروع قبل التنفيذ، وفحص ملفات التسليم (docx وpptx وxlsx وpdf) قبل إرسالها وكتابة نسخة نظيفة، وفحص فورمات IEEE وLaTeX ومنهجية الرفيو لأي review paper بدون تقيّد بموضوع (`/check-latex`). |
 | google-forms-script-generator | google-forms-script-generator | تحويل أسئلة استبيان إلى سكربت Apps Script يبني Google Form. |
 | user-docx | user-docx | إنشاء ملفات Word وتعديلها، مع التعليقات والتعديلات المتتبعة وتحويل Markdown إلى Word. |
-| arabic-docx-pptx | arabic-docx, english-docx, arabic-pptx | وورد عربي وإنجليزي وبوربوينت عربي. تُنسخ مهاراته تلقائياً من ريبو المصدر (انظر أدناه). |
+| english-docx | english-docx | ملف Word إنجليزي بسيط من مستند Claude أو مباشرة، وAPA فقط عند الطلب. |
+| arabic-docx-pptx | arabic-docx, arabic-pptx | وورد عربي وبوربوينت عربي. تُنسخ مهاراته تلقائياً من ريبو المصدر (انظر أدناه). |
 | find-oss-alternative | find-oss-alternative | البحث عن بدائل مفتوحة المصدر لمنتج أو أداة أو ميزة قبل البناء من الصفر، مع توصية: استخدم / استعر / تجنّب / ابنِ جديداً. تُنسخ مهارته تلقائياً من ريبو المصدر. |
 | steal-the-code | steal-the-code | الاسم القديم لـ find-oss-alternative (ريبو المصدر يعلن أنه لم يعد المرجع المحدَّث). تُنسخ مهارته تلقائياً. |
 | self-learning-skills | session-to-skill | يحوّل دروس المحادثة إلى مهارة جديدة أو تحديث لمهارة موجودة. تُنسخ مهارته تلقائياً من ريبو المصدر. |
@@ -26,6 +27,7 @@ English: [README.en.md](README.en.md)
 /plugin install freelance-tools@dawood-skills
 /plugin install google-forms-script-generator@dawood-skills
 /plugin install user-docx@dawood-skills
+/plugin install english-docx@dawood-skills
 /plugin install arabic-docx-pptx@dawood-skills
 /plugin install find-oss-alternative@dawood-skills
 /plugin install steal-the-code@dawood-skills
