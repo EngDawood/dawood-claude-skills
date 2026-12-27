@@ -5,10 +5,10 @@ description: Builds Arabic right-to-left Word .docx files (Saudi thesis house st
 
 # Arabic docx (Claude Doc → Word, or Word directly)
 
-Turn a Claude Doc, or content you write yourself, into a .docx that opens in Word already in its **house style**: the tables below are the single source of truth for each language, and a client's template overrides them value by value. The bundled script `scripts/md_to_docx_rtl.py` builds the file; `references/docx-recipes.md` holds the exact XML for each element, for edits the script's options do not cover.
+Turn a Claude Doc, or content you write yourself, into a .docx that opens in Word already in its **house style**: the tables below are the single source of truth, and a client's template overrides them value by value. The bundled script `scripts/md_to_docx_rtl.py` builds the file; `references/docx-recipes.md` holds the exact XML for each element, for edits the script's options do not cover.
 
 - Arabic doc → the Arabic house style (right-to-left paragraphs and tables, Traditional Arabic, thesis spacing, cover and contents pages, native Word equations)
-For a document written in English, use the `english-docx` skill instead. The client's instructions win when they name a style. Read `references/formal-layout.md` only for what the house style lacks: an APA reference list for an Arabic report, charts drawn from data, or a contents page with its page numbers already written in.
+This skill is for Arabic documents. The client's instructions win when they name a style. Read `references/formal-layout.md` only for what the house style lacks: an APA reference list for an Arabic report, charts drawn from data, or a contents page with its page numbers already written in.
 
 **Two routes.** Pick one before step 1:
 

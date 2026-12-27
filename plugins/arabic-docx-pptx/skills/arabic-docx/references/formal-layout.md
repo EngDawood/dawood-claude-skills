@@ -49,7 +49,7 @@ The page numbers come from LibreOffice's layout. Tell the user: if Word paginate
 
 - Arabic text in matplotlib is not shaped. Draw charts as SVG, render them to PNG with Chromium (Playwright, `deviceScaleFactor: 2`), and embed the PNG. Use axis fonts of 16 px or more on a viewBox about 780 px wide, and leave room under the lowest value label so it does not touch the x axis.
 - Formulas are native Word equations (OMML `m:oMathPara` in a centered LTR paragraph, Cambria Math), never images or plain text: the reader must be able to edit them in Word's equation editor. Use the OMML recipe in `docx-recipes.md`. Strip spaces from the source: literal spaces inside `m:t` render as wide gaps around `=` and `+`.
-- APA 7 reference list on a page of its own, heading "المراجع" (or "References" in an English report):
+- APA 7 reference list on a page of its own, heading "المراجع":
   - English entries are LTR paragraphs, hanging indent 720 DXA, sorted alphabetically.
   - Same author and year: add `a`, `b`, `c` after the year (`2026a`). No date: `n.d.-a`, `n.d.-b`.
   - Pages whose content changes (prices, quotes, market data) get "Retrieved Month D, YYYY, from URL". Do not invent a retrieval date: use the date the page was actually read, or the build date, and tell the user which.
