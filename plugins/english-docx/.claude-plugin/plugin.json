@@ -1,0 +1,11 @@
+{
+  "name": "english-docx",
+  "version": "1.0.0",
+  "description": "Plain, simple English Word (.docx) files from a Claude Doc or written directly; APA only when asked.",
+  "author": {
+    "name": "EngDawood",
+    "url": "https://engdawood.com"
+  },
+  "license": "MIT",
+  "homepage": "https://engdawood.com"
+}

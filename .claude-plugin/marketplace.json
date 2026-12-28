@@ -21,6 +21,11 @@
       "description": "Create and edit Word (.docx) files, including comments, tracked changes and Markdown to Word."
     },
     {
+      "name": "english-docx",
+      "source": "./plugins/english-docx",
+      "description": "Plain, simple English Word (.docx) files from a Claude Doc or written directly; APA only when asked."
+    },
+    {
       "name": "arabic-docx-pptx",
       "source": "./plugins/arabic-docx-pptx",
       "description": "Arabic RTL Word and PowerPoint: Claude Doc to .docx and Arabic decks. Synced from the source repos."
